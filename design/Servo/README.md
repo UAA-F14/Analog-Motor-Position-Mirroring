@@ -1,3 +1,12 @@
+# 12-05-26 - 12:36
+- Pending to Route Voltages
+- Pending to route Connectors
+- Pending to connect output of NPill
+
+![12-05 top](logfile/12-05-26_1236_top.svg)
+
+![12-05 bottom](logfile/12-05-26_1236_bottom.svg)
+
 # 11-30-26 - 20:59
 - Created PCB
 

@@ -1,0 +1,4 @@
+(sym_lib_table
+	(version 7)
+	(lib (name "Pills") (type "KiCad") (uri "/home/dasreyxr/wkn/Knowledge-db/ghfiles/Analog-Motor-Position-Mirroring/design/KicadLib/STM32-Pill/Pills.kicad_sym") (options "") (descr ""))
+)
