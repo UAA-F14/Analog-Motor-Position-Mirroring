@@ -1,3 +1,12 @@
+# 12-05-26 - 14:30
+- Add Schematic
+
+![12-05 top](logfile/12-05-26_1430_top.svg)
+
+![12-05 bottom](logfile/12-05-26_1430_bottom.svg)
+
+![12-05 schematic](logfile/12-05-26_1430_schematic.svg)
+
 # 12-05-26 - 13:33
 - Pending to connect Outputs of NPill (Add Extra Opamps on Schematic
 
