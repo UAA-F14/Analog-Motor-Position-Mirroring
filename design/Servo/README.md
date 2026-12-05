@@ -1,3 +1,10 @@
+# 12-05-26 - 13:33
+- Pending to connect Outputs of NPill (Add Extra Opamps on Schematic
+
+![12-05 top](logfile/12-05-26_1333_top.svg)
+
+![12-05 bottom](logfile/12-05-26_1333_bottom.svg)
+
 # 12-05-26 - 12:36
 - Pending to Route Voltages
 - Pending to route Connectors
