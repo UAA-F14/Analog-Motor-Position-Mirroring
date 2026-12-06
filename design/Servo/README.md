@@ -1,3 +1,12 @@
+# 12-05-26 - 19:02
+- Add NPill Conector
+
+![12-05 top](logfile/12-05-26_1902_top.svg)
+
+![12-05 bottom](logfile/12-05-26_1902_bottom.svg)
+
+![12-05 schematic](logfile/12-05-26_1902_schematic.svg)
+
 # 12-05-26 - 18:05
 - Add Mounting Holes
 
