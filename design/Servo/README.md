@@ -1,3 +1,10 @@
+# 12-05-26 - 18:05
+- Add Mounting Holes
+
+![12-05 top](logfile/12-05-26_1805_top.svg)
+
+![12-05 bottom](logfile/12-05-26_1805_bottom.svg)
+
 # 12-05-26 - 14:30
 - Add Schematic
 
