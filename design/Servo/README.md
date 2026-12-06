@@ -1,50 +1,145 @@
 # 12-05-26 - 19:02
 - Add NPill Conector
+  
+<table>
+  <tr>
+    <th align="center">Schematic Render</th>
+    <th align="center">Top Copper</th>
+    <th align="center">Bottom Copper</th>
+  </tr>
+  <tr>
+    <td align="center">
+      <img src="logfile/12-05-26_1902_schematic.svg" width="280" alt="KiCad schematic">
+    </td>
+    <td align="center">
+      <img src="logfile/12-05-26_1902_top.svg" width="280" alt="Top Copper">
+    </td>
+    <td align="center">
+      <img src="logfile/12-05-26_1902_bottom.svg" width="280" alt="Bottom copper routing">
+    </td>
+  </tr>
+</table>
 
-![12-05 top](logfile/12-05-26_1902_top.svg)
-
-![12-05 bottom](logfile/12-05-26_1902_bottom.svg)
-
-![12-05 schematic](logfile/12-05-26_1902_schematic.svg)
 
 # 12-05-26 - 18:05
 - Add Mounting Holes
 
-![12-05 top](logfile/12-05-26_1805_top.svg)
+<table>
+  <tr>
+    <th align="center">Schematic Render</th>
+    <th align="center">Top Copper</th>
+    <th align="center">Bottom Copper</th>
+  </tr>
+  <tr>
+    <td align="center">
+      <img src="logfile/12-05-26_1902_schematic.svg" width="280" alt="KiCad schematic">
+    </td>
+    <td align="center">
+      <img src="logfile/12-05-26_1805_top.svg" width="280" alt="Top Copper">
+    </td>
+    <td align="center">
+      <img src="logfile/12-05-26_1805_bottom.svg" width="280" alt="Bottom copper routing">
+    </td>
+  </tr>
+</table>
 
-![12-05 bottom](logfile/12-05-26_1805_bottom.svg)
 
 # 12-05-26 - 14:30
 - Add Schematic
 
-![12-05 top](logfile/12-05-26_1430_top.svg)
 
-![12-05 bottom](logfile/12-05-26_1430_bottom.svg)
+<table>
+  <tr>
+    <th align="center">Schematic Render</th>
+    <th align="center">Top Copper</th>
+    <th align="center">Bottom Copper</th>
+  </tr>
+  <tr>
+    <td align="center">
+      <img src="logfile/12-05-26_1430_schematic.svg" width="280" alt="KiCad schematic">
+    </td>
+    <td align="center">
+      <img src="logfile/12-05-26_1430_top.svg" width="280" alt="Top Copper">
+    </td>
+    <td align="center">
+      <img src="logfile/12-05-26_1430_bottom.svg" width="280" alt="Bottom copper routing">
+    </td>
+  </tr>
+</table>
 
-![12-05 schematic](logfile/12-05-26_1430_schematic.svg)
 
 # 12-05-26 - 13:33
 - Pending to connect Outputs of NPill (Add Extra Opamps on Schematic
 
-![12-05 top](logfile/12-05-26_1333_top.svg)
+<table>
+  <tr>
+    <th align="center">Schematic Render</th>
+    <th align="center">Top Copper</th>
+    <th align="center">Bottom Copper</th>
+  </tr>
+  <tr>
+    <td align="center">
+      <img src="logfile/12-05-26_1333_schematic.svg" width="280" alt="KiCad schematic">
+    </td>
+    <td align="center">
+      <img src="logfile/12-05-26_1333_top.svg" width="280" alt="Top Copper">
+    </td>
+    <td align="center">
+      <img src="logfile/12-05-26_1333_bottom.svg" width="280" alt="Bottom copper routing">
+    </td>
+  </tr>
+</table>
 
-![12-05 bottom](logfile/12-05-26_1333_bottom.svg)
+
 
 # 12-05-26 - 12:36
 - Pending to Route Voltages
 - Pending to route Connectors
 - Pending to connect output of NPill
 
-![12-05 top](logfile/12-05-26_1236_top.svg)
 
-![12-05 bottom](logfile/12-05-26_1236_bottom.svg)
+<table>
+  <tr>
+    <th align="center">Schematic Render</th>
+    <th align="center">Top Copper</th>
+    <th align="center">Bottom Copper</th>
+  </tr>
+  <tr>
+    <td align="center">
+      <img src="logfile/12-05-26_1236_schematic.svg" width="280" alt="KiCad schematic">
+    </td>
+    <td align="center">
+      <img src="logfile/12-05-26_1236_top.svg" width="280" alt="Top Copper">
+    </td>
+    <td align="center">
+      <img src="logfile/12-05-26_1236_bottom.svg" width="280" alt="Bottom copper routing">
+    </td>
+  </tr>
+</table>
+
 
 # 11-30-26 - 20:59
 - Created PCB
 
-![11-30 top](logfile/11-30-26_2059_top.svg)
+<table>
+  <tr>
+    <th align="center">Schematic Render</th>
+    <th align="center">Top Copper</th>
+    <th align="center">Bottom Copper</th>
+  </tr>
+  <tr>
+    <td align="center">
+      <img src="logfile/11-30-26_2059_schematic.svg" width="280" alt="KiCad schematic">
+    </td>
+    <td align="center">
+      <img src="logfile/11-30-26_2059_top.svg" width="280" alt="Top Copper">
+    </td>
+    <td align="center">
+      <img src="logfile/11-30-26_2059_bottom.svg" width="280" alt="Bottom copper routing">
+    </td>
+  </tr>
+</table>
 
-![11-30 bottom](logfile/11-30-26_2059_bottom.svg)
 
 # 11-30-26 - 20:35
 - feat: Created PCB
