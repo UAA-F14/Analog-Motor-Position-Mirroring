@@ -4530,6 +4530,17 @@
 		)
 		(uuid "1b163a28-5ea2-454e-95fa-3550a104c6c1")
 	)
+	(text "10.2k->10k\n2.7k->2.2+4.7k\n165k->100k+68k\n215k->220k\n15k->14.7k\n133k->100k+33k\n84.5k->68k+15k"
+		(exclude_from_sim no)
+		(at 46.99 102.235 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "7150d92d-177f-4aac-95c6-2a5782d82e97")
+	)
 	(text "6"
 		(exclude_from_sim no)
 		(at 98.425 86.36 0)
