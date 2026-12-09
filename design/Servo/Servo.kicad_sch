@@ -4654,7 +4654,7 @@
 		(uuid "325a8c11-3ee3-4266-9c68-b1ec0db063ac")
 	)
 	(junction
-		(at 205.74 78.74)
+		(at 214.63 78.74)
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "33b56215-ee82-45dc-b227-6a6093011128")
@@ -4726,7 +4726,7 @@
 		(uuid "5a7672bc-0140-44ff-b881-70c5a0385f3c")
 	)
 	(junction
-		(at 209.55 91.44)
+		(at 218.44 91.44)
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "60a97fdf-e07a-4e19-8c9e-9d2bd29d1474")
@@ -4768,13 +4768,7 @@
 		(uuid "9c9c5ebc-adab-4c1d-a370-09fe69b43013")
 	)
 	(junction
-		(at 191.135 91.44)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "9d3f55cb-feeb-4c99-9d4e-be1ef04208cf")
-	)
-	(junction
-		(at 205.74 103.505)
+		(at 214.63 103.505)
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "ad5fc5ee-cb9c-4f2e-bb5f-f671084a1cb0")
@@ -4792,6 +4786,12 @@
 		(uuid "bbc1bdac-0b41-411b-918f-f98ae3423bfc")
 	)
 	(junction
+		(at 200.025 91.44)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "d6026cfa-abb9-456b-b29e-059d6421a099")
+	)
+	(junction
 		(at 135.89 86.36)
 		(diameter 0)
 		(color 0 0 0 0)
@@ -4804,7 +4804,7 @@
 		(uuid "e6f981e2-17cc-4741-9ce8-5e69701a1215")
 	)
 	(junction
-		(at 200.66 91.44)
+		(at 209.55 91.44)
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "fc3fa65b-daac-4a36-b426-1aa6ecde803a")
@@ -4841,7 +4841,7 @@
 	)
 	(wire
 		(pts
-			(xy 209.55 78.74) (xy 209.55 81.28)
+			(xy 218.44 78.74) (xy 218.44 81.28)
 		)
 		(stroke
 			(width 0)
@@ -4851,7 +4851,7 @@
 	)
 	(wire
 		(pts
-			(xy 209.55 88.9) (xy 209.55 91.44)
+			(xy 218.44 88.9) (xy 218.44 91.44)
 		)
 		(stroke
 			(width 0)
@@ -4961,7 +4961,7 @@
 	)
 	(wire
 		(pts
-			(xy 200.66 91.44) (xy 220.345 91.44)
+			(xy 209.55 91.44) (xy 229.235 91.44)
 		)
 		(stroke
 			(width 0)
@@ -4991,7 +4991,7 @@
 	)
 	(wire
 		(pts
-			(xy 200.66 91.44) (xy 200.66 92.71)
+			(xy 209.55 91.44) (xy 209.55 92.71)
 		)
 		(stroke
 			(width 0)
@@ -5041,7 +5041,7 @@
 	)
 	(wire
 		(pts
-			(xy 209.55 91.44) (xy 209.55 93.98)
+			(xy 218.44 91.44) (xy 218.44 93.98)
 		)
 		(stroke
 			(width 0)
@@ -5061,7 +5061,7 @@
 	)
 	(wire
 		(pts
-			(xy 205.74 77.47) (xy 205.74 78.74)
+			(xy 214.63 77.47) (xy 214.63 78.74)
 		)
 		(stroke
 			(width 0)
@@ -5101,7 +5101,7 @@
 	)
 	(wire
 		(pts
-			(xy 191.135 97.79) (xy 193.04 97.79)
+			(xy 200.025 97.79) (xy 201.93 97.79)
 		)
 		(stroke
 			(width 0)
@@ -5128,16 +5128,6 @@
 			(type default)
 		)
 		(uuid "2d84a59e-b320-4ec8-bb04-a433d759a3ef")
-	)
-	(wire
-		(pts
-			(xy 187.96 91.44) (xy 191.135 91.44)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "2d99aa4c-f995-4f15-944c-412b0456365a")
 	)
 	(wire
 		(pts
@@ -5201,7 +5191,7 @@
 	)
 	(wire
 		(pts
-			(xy 205.74 103.505) (xy 200.66 103.505)
+			(xy 214.63 103.505) (xy 209.55 103.505)
 		)
 		(stroke
 			(width 0)
@@ -5231,13 +5221,23 @@
 	)
 	(wire
 		(pts
-			(xy 191.135 85.09) (xy 193.04 85.09)
+			(xy 200.025 85.09) (xy 201.93 85.09)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
 		(uuid "40241617-9fdf-4d53-8f04-bec69f9eaf64")
+	)
+	(wire
+		(pts
+			(xy 187.96 91.44) (xy 189.23 91.44)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "4220ccac-1a5c-4350-a97b-505059533f04")
 	)
 	(wire
 		(pts
@@ -5401,7 +5401,7 @@
 	)
 	(wire
 		(pts
-			(xy 205.74 78.74) (xy 209.55 78.74)
+			(xy 214.63 78.74) (xy 218.44 78.74)
 		)
 		(stroke
 			(width 0)
@@ -5451,7 +5451,7 @@
 	)
 	(wire
 		(pts
-			(xy 205.74 104.14) (xy 205.74 103.505)
+			(xy 214.63 104.14) (xy 214.63 103.505)
 		)
 		(stroke
 			(width 0)
@@ -5561,7 +5561,7 @@
 	)
 	(wire
 		(pts
-			(xy 200.66 90.17) (xy 200.66 91.44)
+			(xy 209.55 90.17) (xy 209.55 91.44)
 		)
 		(stroke
 			(width 0)
@@ -5681,7 +5681,7 @@
 	)
 	(wire
 		(pts
-			(xy 205.74 103.505) (xy 209.55 103.505)
+			(xy 214.63 103.505) (xy 218.44 103.505)
 		)
 		(stroke
 			(width 0)
@@ -5701,7 +5701,7 @@
 	)
 	(wire
 		(pts
-			(xy 220.345 69.85) (xy 220.345 91.44)
+			(xy 229.235 69.85) (xy 229.235 91.44)
 		)
 		(stroke
 			(width 0)
@@ -5718,6 +5718,16 @@
 			(type default)
 		)
 		(uuid "99b6b00b-88d2-4fe7-b87e-893455adbc2a")
+	)
+	(wire
+		(pts
+			(xy 200.025 91.44) (xy 200.025 97.79)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "99fdd74c-648c-4cf0-98ff-89107ec0e2d6")
 	)
 	(wire
 		(pts
@@ -5831,7 +5841,7 @@
 	)
 	(wire
 		(pts
-			(xy 191.135 91.44) (xy 191.135 97.79)
+			(xy 200.025 85.09) (xy 200.025 91.44)
 		)
 		(stroke
 			(width 0)
@@ -5921,7 +5931,7 @@
 	)
 	(wire
 		(pts
-			(xy 209.55 101.6) (xy 209.55 103.505)
+			(xy 218.44 101.6) (xy 218.44 103.505)
 		)
 		(stroke
 			(width 0)
@@ -6021,7 +6031,7 @@
 	)
 	(wire
 		(pts
-			(xy 200.66 103.505) (xy 200.66 102.87)
+			(xy 209.55 103.505) (xy 209.55 102.87)
 		)
 		(stroke
 			(width 0)
@@ -6101,7 +6111,7 @@
 	)
 	(wire
 		(pts
-			(xy 198.12 69.85) (xy 220.345 69.85)
+			(xy 198.12 69.85) (xy 229.235 69.85)
 		)
 		(stroke
 			(width 0)
@@ -6191,7 +6201,7 @@
 	)
 	(wire
 		(pts
-			(xy 200.66 78.74) (xy 200.66 80.01)
+			(xy 209.55 78.74) (xy 209.55 80.01)
 		)
 		(stroke
 			(width 0)
@@ -6221,7 +6231,7 @@
 	)
 	(wire
 		(pts
-			(xy 205.74 78.74) (xy 200.66 78.74)
+			(xy 214.63 78.74) (xy 209.55 78.74)
 		)
 		(stroke
 			(width 0)
@@ -6311,13 +6321,13 @@
 	)
 	(wire
 		(pts
-			(xy 191.135 85.09) (xy 191.135 91.44)
+			(xy 196.85 91.44) (xy 200.025 91.44)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "f9318835-3160-40c7-83e5-91fe398e363c")
+		(uuid "fb43457d-9106-4b0c-9067-c9b66570a78b")
 	)
 	(wire
 		(pts
@@ -9437,7 +9447,7 @@
 		(uuid "d87d9dee-ae7f-4eb4-911d-3f7cbe9d19bc")
 	)
 	(label "u"
-		(at 207.01 91.44 0)
+		(at 215.9 91.44 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -9939,83 +9949,6 @@
 		)
 	)
 	(symbol
-		(lib_id "PCM_SparkFun-PowerSymbol:VCC")
-		(at 179.07 85.09 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "0e9fbb66-f297-4643-9596-9f1840c95e72")
-		(property "Reference" "#PWR016"
-			(at 179.07 88.9 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "VDD"
-			(at 179.07 80.645 0)
-			(show_name no)
-			(do_not_autoplace yes)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" "PCM_LED_THT_AKL:LED_VCCLite_5381H1_6.35x6.35mm"
-			(at 179.07 85.09 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 179.07 85.09 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Power symbol creates a global label with name \"VCC\""
-			(at 179.07 91.44 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "0875b0df-3509-4ebf-b5ce-1351607530e8")
-		)
-		(instances
-			(project "Servo"
-				(path "/58d7cc26-6d5c-46aa-beae-9fc84a579b6c"
-					(reference "#PWR016")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
 		(lib_id "PCM_SL_Devices:Resistor")
 		(at 86.36 41.91 0)
 		(unit 1)
@@ -10174,7 +10107,7 @@
 	)
 	(symbol
 		(lib_id "PCM_Diode_AKL:1N4004")
-		(at 209.55 97.79 270)
+		(at 218.44 97.79 270)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -10185,7 +10118,7 @@
 		(fields_autoplaced yes)
 		(uuid "17bde4b1-2b34-4b39-b959-7bbec5c26c2a")
 		(property "Reference" "D2"
-			(at 212.09 96.5199 90)
+			(at 220.98 96.5199 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -10196,7 +10129,7 @@
 			)
 		)
 		(property "Value" "1N4004"
-			(at 212.09 99.0599 90)
+			(at 220.98 99.0599 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -10207,7 +10140,7 @@
 			)
 		)
 		(property "Footprint" "PCM_Diode_THT_AKL:D_DO-41_SOD81_P7.62mm_Horizontal"
-			(at 209.55 97.79 0)
+			(at 218.44 97.79 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10218,7 +10151,7 @@
 			)
 		)
 		(property "Datasheet" "https://www.tme.eu/Document/5f8ffc5ac30fc86bac97d66040bf5502/1n400x.pdf"
-			(at 209.55 97.79 0)
+			(at 218.44 97.79 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10229,7 +10162,7 @@
 			)
 		)
 		(property "Description" "DO-41 Diode, Rectifier, 400V, 1A, Alternate KiCad Library"
-			(at 209.55 97.79 0)
+			(at 218.44 97.79 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10684,7 +10617,7 @@
 	)
 	(symbol
 		(lib_id "power:VEE")
-		(at 205.74 104.14 180)
+		(at 214.63 104.14 180)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -10695,7 +10628,7 @@
 		(fields_autoplaced yes)
 		(uuid "1eade41f-4949-474f-8645-765603b3b307")
 		(property "Reference" "#PWR018"
-			(at 205.74 100.33 0)
+			(at 214.63 100.33 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10706,7 +10639,7 @@
 			)
 		)
 		(property "Value" "VEE"
-			(at 205.74 109.22 0)
+			(at 214.63 109.22 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -10716,7 +10649,7 @@
 			)
 		)
 		(property "Footprint" "PCM_fab:Conn_JST_SH_01x04_Vertical_SMD"
-			(at 205.74 104.14 0)
+			(at 214.63 104.14 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10727,7 +10660,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 205.74 104.14 0)
+			(at 214.63 104.14 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10738,7 +10671,7 @@
 			)
 		)
 		(property "Description" "Power symbol creates a global label with name \"VEE\""
-			(at 205.74 104.14 0)
+			(at 214.63 104.14 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10913,84 +10846,6 @@
 			(project "Servo"
 				(path "/58d7cc26-6d5c-46aa-beae-9fc84a579b6c"
 					(reference "R1")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "PCM_SparkFun-PowerSymbol:GND")
-		(at 179.07 97.79 0)
-		(mirror y)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "244b16ab-e2df-4362-ab68-6048661b6917")
-		(property "Reference" "#PWR015"
-			(at 179.07 104.14 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "GND"
-			(at 179.07 101.6 0)
-			(show_name no)
-			(do_not_autoplace yes)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 179.07 97.79 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 179.07 97.79 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
-			(at 179.07 106.68 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "0b314abc-7892-47e4-804a-d387bd3195d9")
-		)
-		(instances
-			(project "Servo"
-				(path "/58d7cc26-6d5c-46aa-beae-9fc84a579b6c"
-					(reference "#PWR015")
 					(unit 1)
 				)
 			)
@@ -11463,7 +11318,7 @@
 	)
 	(symbol
 		(lib_id "PCM_Transistor_BJT_AKL:TIP41")
-		(at 198.12 85.09 0)
+		(at 207.01 85.09 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -11474,7 +11329,7 @@
 		(fields_autoplaced yes)
 		(uuid "3e383180-e3d6-42c6-bc0d-e19481e384c8")
 		(property "Reference" "Q3"
-			(at 203.2 83.8199 0)
+			(at 212.09 83.8199 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -11485,7 +11340,7 @@
 			)
 		)
 		(property "Value" "TIP41"
-			(at 203.2 86.3599 0)
+			(at 212.09 86.3599 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -11496,7 +11351,7 @@
 			)
 		)
 		(property "Footprint" "PCM_Package_TO_SOT_THT_AKL:TO-220-3_Vertical_BCE"
-			(at 203.2 82.55 0)
+			(at 212.09 82.55 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -11507,7 +11362,7 @@
 			)
 		)
 		(property "Datasheet" "https://www.tme.eu/Document/9198e50a0c5504d1c3a8c8aaa709a600/TIP41CG.PDF"
-			(at 198.12 85.09 0)
+			(at 207.01 85.09 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -11518,7 +11373,7 @@
 			)
 		)
 		(property "Description" "NPN TO-220 power transistor, 40V, 6A, 65W, Complementary to TIP42, Alternate KiCAD Library"
-			(at 198.12 85.09 0)
+			(at 207.01 85.09 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -11944,7 +11799,7 @@
 	)
 	(symbol
 		(lib_id "PCM_Transistor_BJT_AKL:TIP42")
-		(at 198.12 97.79 0)
+		(at 207.01 97.79 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -11955,7 +11810,7 @@
 		(fields_autoplaced yes)
 		(uuid "52deead9-7e7f-41d7-b5bd-d57a6c54e857")
 		(property "Reference" "Q4"
-			(at 203.2 96.5199 0)
+			(at 212.09 96.5199 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -11966,7 +11821,7 @@
 			)
 		)
 		(property "Value" "TIP42"
-			(at 203.2 99.0599 0)
+			(at 212.09 99.0599 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -11977,7 +11832,7 @@
 			)
 		)
 		(property "Footprint" "PCM_Package_TO_SOT_THT_AKL:TO-220-3_Vertical_BCE"
-			(at 203.2 95.25 0)
+			(at 212.09 95.25 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -11988,7 +11843,7 @@
 			)
 		)
 		(property "Datasheet" "https://www.tme.eu/Document/9198e50a0c5504d1c3a8c8aaa709a600/TIP41CG.PDF"
-			(at 198.12 97.79 0)
+			(at 207.01 97.79 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -11999,7 +11854,7 @@
 			)
 		)
 		(property "Description" "PNP TO-220 power transistor, 40V, 6A, 65W, Complementary to TIP41, Alternate KiCAD Library"
-			(at 198.12 97.79 0)
+			(at 207.01 97.79 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -12498,86 +12353,8 @@
 		)
 	)
 	(symbol
-		(lib_id "PCM_SparkFun-PowerSymbol:GND")
-		(at 99.06 115.57 0)
-		(mirror y)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "66671762-e39f-4de6-b3e7-4b9f02655ef8")
-		(property "Reference" "#PWR024"
-			(at 99.06 121.92 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "GND"
-			(at 99.06 119.38 0)
-			(show_name no)
-			(do_not_autoplace yes)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 99.06 115.57 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 99.06 115.57 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
-			(at 99.06 124.46 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "44c6d930-9c19-49f7-a488-c0cfe86a3a0c")
-		)
-		(instances
-			(project "Servo"
-				(path "/58d7cc26-6d5c-46aa-beae-9fc84a579b6c"
-					(reference "#PWR024")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
 		(lib_id "PCM_Diode_AKL:1N4004")
-		(at 209.55 85.09 90)
+		(at 218.44 85.09 90)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -12588,7 +12365,7 @@
 		(fields_autoplaced yes)
 		(uuid "66d3c52c-1e70-4ed1-be3d-6f7fbdbd63d5")
 		(property "Reference" "D1"
-			(at 212.09 83.8199 90)
+			(at 220.98 83.8199 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -12599,7 +12376,7 @@
 			)
 		)
 		(property "Value" "1N4004"
-			(at 212.09 86.3599 90)
+			(at 220.98 86.3599 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -12610,7 +12387,7 @@
 			)
 		)
 		(property "Footprint" "PCM_Diode_THT_AKL:D_DO-41_SOD81_P7.62mm_Horizontal"
-			(at 209.55 85.09 0)
+			(at 218.44 85.09 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -12621,7 +12398,7 @@
 			)
 		)
 		(property "Datasheet" "https://www.tme.eu/Document/5f8ffc5ac30fc86bac97d66040bf5502/1n400x.pdf"
-			(at 209.55 85.09 0)
+			(at 218.44 85.09 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -12632,7 +12409,7 @@
 			)
 		)
 		(property "Description" "DO-41 Diode, Rectifier, 400V, 1A, Alternate KiCad Library"
-			(at 209.55 85.09 0)
+			(at 218.44 85.09 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -13181,83 +12958,6 @@
 		)
 	)
 	(symbol
-		(lib_id "PCM_SparkFun-PowerSymbol:VCC")
-		(at 99.06 38.1 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "70db8bdf-c967-4c25-bece-30df3076dfc3")
-		(property "Reference" "#PWR05"
-			(at 99.06 41.91 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "VDD"
-			(at 99.06 34.29 0)
-			(show_name no)
-			(do_not_autoplace yes)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" "PCM_LED_THT_AKL:LED_VCCLite_5381H1_6.35x6.35mm"
-			(at 99.06 38.1 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 99.06 38.1 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Power symbol creates a global label with name \"VCC\""
-			(at 99.06 44.45 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "c6fcf606-908c-4e20-ac8b-e35539ac816a")
-		)
-		(instances
-			(project "Servo"
-				(path "/58d7cc26-6d5c-46aa-beae-9fc84a579b6c"
-					(reference "#PWR05")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
 		(lib_id "PCM_SparkFun-PowerSymbol:GND")
 		(at 151.13 102.87 0)
 		(mirror y)
@@ -13330,6 +13030,83 @@
 			(project "Servo"
 				(path "/58d7cc26-6d5c-46aa-beae-9fc84a579b6c"
 					(reference "#PWR031")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "PCM_SparkFun-PowerSymbol:VCC")
+		(at 99.06 102.87 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "78e2079d-2ed1-4503-95c7-2fffce5bc850")
+		(property "Reference" "#PWR037"
+			(at 99.06 106.68 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "VCC"
+			(at 99.06 99.695 0)
+			(show_name no)
+			(do_not_autoplace yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "PCM_LED_THT_AKL:LED_VCCLite_5381H1_6.35x6.35mm"
+			(at 99.06 102.87 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 99.06 102.87 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"VCC\""
+			(at 99.06 109.22 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "aa20a101-9b22-453c-8c26-b078d73e2956")
+		)
+		(instances
+			(project "Servo"
+				(path "/58d7cc26-6d5c-46aa-beae-9fc84a579b6c"
+					(reference "#PWR037")
 					(unit 1)
 				)
 			)
@@ -13410,6 +13187,85 @@
 			(project "Servo"
 				(path "/58d7cc26-6d5c-46aa-beae-9fc84a579b6c"
 					(reference "M1")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "PCM_SL_Devices:Resistor")
+		(at 193.04 91.44 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "88699370-6f40-4fa3-a82d-b690cdb5793c")
+		(property "Reference" "R20"
+			(at 193.04 91.44 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "100"
+			(at 193.04 88.9 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal"
+			(at 193.929 95.758 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 193.548 91.44 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "0.25W Resistor"
+			(at 193.04 91.44 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "2"
+			(uuid "08f8a5ba-4866-46e3-be36-0745d94c299d")
+		)
+		(pin "1"
+			(uuid "73b90517-4edb-44fc-b99c-a33ca4eaf840")
+		)
+		(instances
+			(project "Servo"
+				(path "/58d7cc26-6d5c-46aa-beae-9fc84a579b6c"
+					(reference "R20")
 					(unit 1)
 				)
 			)
@@ -14519,83 +14375,6 @@
 		)
 	)
 	(symbol
-		(lib_id "PCM_SparkFun-PowerSymbol:VCC")
-		(at 99.06 102.87 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "b26ffabe-49f8-403f-b425-6b1d22fc8e74")
-		(property "Reference" "#PWR030"
-			(at 99.06 106.68 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "VDD"
-			(at 99.06 98.425 0)
-			(show_name no)
-			(do_not_autoplace yes)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" "PCM_LED_THT_AKL:LED_VCCLite_5381H1_6.35x6.35mm"
-			(at 99.06 102.87 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 99.06 102.87 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Power symbol creates a global label with name \"VCC\""
-			(at 99.06 109.22 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "9272598e-646c-4e05-8ec5-ac481f4ca3d7")
-		)
-		(instances
-			(project "Servo"
-				(path "/58d7cc26-6d5c-46aa-beae-9fc84a579b6c"
-					(reference "#PWR030")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
 		(lib_id "Switch:SW_SPST")
 		(at 69.85 22.86 0)
 		(unit 1)
@@ -15541,6 +15320,83 @@
 		)
 	)
 	(symbol
+		(lib_id "power:VEE")
+		(at 99.06 50.8 180)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "d2e4087e-7a5a-4648-940b-04a9399f7edf")
+		(property "Reference" "#PWR039"
+			(at 99.06 46.99 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "VEE"
+			(at 99.06 55.245 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "PCM_fab:Conn_JST_SH_01x04_Vertical_SMD"
+			(at 99.06 50.8 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 99.06 50.8 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"VEE\""
+			(at 99.06 50.8 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "f8e80f1b-b163-416f-8843-a08976ef32c1")
+		)
+		(instances
+			(project "Servo"
+				(path "/58d7cc26-6d5c-46aa-beae-9fc84a579b6c"
+					(reference "#PWR039")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
 		(lib_id "PCM_SL_Devices:Resistor")
 		(at 54.61 36.83 0)
 		(unit 1)
@@ -15698,84 +15554,6 @@
 	)
 	(symbol
 		(lib_id "PCM_SparkFun-PowerSymbol:GND")
-		(at 99.06 50.8 0)
-		(mirror y)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "d3a176c9-061c-4152-bd7c-4921b2436bfe")
-		(property "Reference" "#PWR06"
-			(at 99.06 57.15 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "GND"
-			(at 99.06 54.61 0)
-			(show_name no)
-			(do_not_autoplace yes)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 99.06 50.8 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 99.06 50.8 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
-			(at 99.06 59.69 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "0b3a45b8-f5be-4a82-b64f-fe97766229d0")
-		)
-		(instances
-			(project "Servo"
-				(path "/58d7cc26-6d5c-46aa-beae-9fc84a579b6c"
-					(reference "#PWR06")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "PCM_SparkFun-PowerSymbol:GND")
 		(at 271.78 140.97 270)
 		(mirror x)
 		(unit 1)
@@ -15924,6 +15702,160 @@
 			(project "Servo"
 				(path "/58d7cc26-6d5c-46aa-beae-9fc84a579b6c"
 					(reference "#PWR014")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "PCM_SparkFun-PowerSymbol:VCC")
+		(at 179.07 85.09 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "d85efd35-6332-48b3-a372-5d66a11a4dec")
+		(property "Reference" "#PWR035"
+			(at 179.07 88.9 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "VCC"
+			(at 179.07 81.915 0)
+			(show_name no)
+			(do_not_autoplace yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "PCM_LED_THT_AKL:LED_VCCLite_5381H1_6.35x6.35mm"
+			(at 179.07 85.09 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 179.07 85.09 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"VCC\""
+			(at 179.07 91.44 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "1899fa19-2810-4248-9ed3-2c4058da4a25")
+		)
+		(instances
+			(project "Servo"
+				(path "/58d7cc26-6d5c-46aa-beae-9fc84a579b6c"
+					(reference "#PWR035")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:VEE")
+		(at 179.07 97.79 180)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "dc7f9bba-9b16-41bf-89bb-5b8a12c59618")
+		(property "Reference" "#PWR028"
+			(at 179.07 93.98 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "VEE"
+			(at 179.07 102.235 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "PCM_fab:Conn_JST_SH_01x04_Vertical_SMD"
+			(at 179.07 97.79 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 179.07 97.79 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"VEE\""
+			(at 179.07 97.79 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "1ef541ec-734b-483c-89c0-fbcbb732cc35")
+		)
+		(instances
+			(project "Servo"
+				(path "/58d7cc26-6d5c-46aa-beae-9fc84a579b6c"
+					(reference "#PWR028")
 					(unit 1)
 				)
 			)
@@ -16632,6 +16564,160 @@
 	)
 	(symbol
 		(lib_id "PCM_SparkFun-PowerSymbol:VCC")
+		(at 99.06 38.1 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "f48e1388-75de-4850-896b-0a062408027c")
+		(property "Reference" "#PWR038"
+			(at 99.06 41.91 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "VCC"
+			(at 99.06 34.925 0)
+			(show_name no)
+			(do_not_autoplace yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "PCM_LED_THT_AKL:LED_VCCLite_5381H1_6.35x6.35mm"
+			(at 99.06 38.1 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 99.06 38.1 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"VCC\""
+			(at 99.06 44.45 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "71c6ab7c-956c-4b2b-8f87-4925ee3c166d")
+		)
+		(instances
+			(project "Servo"
+				(path "/58d7cc26-6d5c-46aa-beae-9fc84a579b6c"
+					(reference "#PWR038")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:VEE")
+		(at 99.06 115.57 180)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "f54f6bf5-0148-4ae1-b98f-2cbb183e9a0d")
+		(property "Reference" "#PWR036"
+			(at 99.06 111.76 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "VEE"
+			(at 99.06 120.015 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "PCM_fab:Conn_JST_SH_01x04_Vertical_SMD"
+			(at 99.06 115.57 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 99.06 115.57 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"VEE\""
+			(at 99.06 115.57 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "4ef2b352-edf5-4753-9270-3f970ba8fba4")
+		)
+		(instances
+			(project "Servo"
+				(path "/58d7cc26-6d5c-46aa-beae-9fc84a579b6c"
+					(reference "#PWR036")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "PCM_SparkFun-PowerSymbol:VCC")
 		(at 271.78 138.43 90)
 		(unit 1)
 		(body_style 1)
@@ -16786,7 +16872,7 @@
 	)
 	(symbol
 		(lib_id "PCM_SparkFun-PowerSymbol:VCC")
-		(at 205.74 77.47 0)
+		(at 214.63 77.47 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -16797,7 +16883,7 @@
 		(fields_autoplaced yes)
 		(uuid "f7d89c00-1658-428f-bac4-22b334893145")
 		(property "Reference" "#PWR017"
-			(at 205.74 81.28 0)
+			(at 214.63 81.28 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -16808,7 +16894,7 @@
 			)
 		)
 		(property "Value" "VCC"
-			(at 205.74 73.66 0)
+			(at 214.63 73.66 0)
 			(show_name no)
 			(do_not_autoplace yes)
 			(effects
@@ -16818,7 +16904,7 @@
 			)
 		)
 		(property "Footprint" "PCM_LED_THT_AKL:LED_VCCLite_5381H1_6.35x6.35mm"
-			(at 205.74 77.47 0)
+			(at 214.63 77.47 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -16829,7 +16915,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 205.74 77.47 0)
+			(at 214.63 77.47 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -16840,7 +16926,7 @@
 			)
 		)
 		(property "Description" "Power symbol creates a global label with name \"VCC\""
-			(at 205.74 83.82 0)
+			(at 214.63 83.82 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
