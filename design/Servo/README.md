@@ -1,5 +1,5 @@
 # 12-08-26 - 19:45
-- fix: routed
+- fix: add actual res on schematic 
 
 <table>
   <tr>
