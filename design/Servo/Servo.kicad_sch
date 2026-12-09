@@ -4995,16 +4995,6 @@
 	)
 	(wire
 		(pts
-			(xy 45.72 31.75) (xy 50.8 31.75)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "1f6f7019-43cd-4c69-8d7c-7cc92d0b15af")
-	)
-	(wire
-		(pts
 			(xy 21.59 135.89) (xy 24.13 135.89)
 		)
 		(stroke
@@ -5495,6 +5485,16 @@
 	)
 	(wire
 		(pts
+			(xy 273.05 140.97) (xy 271.78 140.97)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "6d031450-21a6-4371-9ac3-f47fae76f6f6")
+	)
+	(wire
+		(pts
 			(xy 40.64 163.83) (xy 43.18 163.83)
 		)
 		(stroke
@@ -5552,6 +5552,16 @@
 			(type default)
 		)
 		(uuid "7ff35d80-d3c7-4dc8-a767-5112ac476af9")
+	)
+	(wire
+		(pts
+			(xy 74.93 133.35) (xy 77.47 133.35)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "80458527-e4d9-4959-8c46-4fdcc62c2d19")
 	)
 	(wire
 		(pts
@@ -5855,6 +5865,16 @@
 	)
 	(wire
 		(pts
+			(xy 273.05 143.51) (xy 271.78 143.51)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "ba011810-13cc-47f8-97c1-1736d894838e")
+	)
+	(wire
+		(pts
 			(xy 87.63 172.72) (xy 88.9 172.72)
 		)
 		(stroke
@@ -5932,6 +5952,16 @@
 			(type default)
 		)
 		(uuid "c5798db6-ebd5-47bb-a3d5-792d93ad1856")
+	)
+	(wire
+		(pts
+			(xy 38.1 31.75) (xy 50.8 31.75)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "c9a83d0f-ab0f-48fd-90cc-2991f27c903b")
 	)
 	(wire
 		(pts
@@ -6222,6 +6252,16 @@
 			(type default)
 		)
 		(uuid "ed746ab3-4128-428f-8dc8-995471d7199b")
+	)
+	(wire
+		(pts
+			(xy 273.05 138.43) (xy 271.78 138.43)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "ede8465b-0d82-4f2f-8cd4-cba825d06a0c")
 	)
 	(wire
 		(pts
@@ -9271,7 +9311,7 @@
 		(uuid "4cad3f1c-6525-4a1e-a6ec-ece96e9ba9e7")
 	)
 	(label "-X2"
-		(at 114.3 86.36 0)
+		(at 111.76 86.36 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -9381,7 +9421,7 @@
 		(uuid "d7308b07-5ca4-4ec0-b720-14db56f32e57")
 	)
 	(label "-X2"
-		(at 45.72 31.75 0)
+		(at 38.1 31.75 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -12751,16 +12791,16 @@
 			)
 		)
 		(pin "2"
-			(uuid "98949f03-9082-4695-b607-85235e99caee")
+			(uuid "98949f03-9082-4695-b607-85235e99caef")
 		)
 		(pin "13"
-			(uuid "4e85661a-22da-4fa9-a3a0-96a6cb2ae501")
+			(uuid "4e85661a-22da-4fa9-a3a0-96a6cb2ae502")
 		)
 		(pin "1"
-			(uuid "c739e4c1-0d55-4ea7-98c8-8827b9833bb3")
+			(uuid "c739e4c1-0d55-4ea7-98c8-8827b9833bb4")
 		)
 		(pin "14"
-			(uuid "35070e26-f19c-4d2c-9035-f4cf893c9a34")
+			(uuid "35070e26-f19c-4d2c-9035-f4cf893c9a35")
 		)
 		(pin "9"
 			(uuid "9f32c1d6-0f3f-43c7-893c-ee500781529e")
@@ -12769,28 +12809,28 @@
 			(uuid "5b0f627a-0bb1-400a-bfc6-b83a2ae5c6e3")
 		)
 		(pin "12"
-			(uuid "a7de92e9-d161-49ae-bea0-19a4cac83386")
+			(uuid "a7de92e9-d161-49ae-bea0-19a4cac83387")
 		)
 		(pin "10"
 			(uuid "9bdcd29d-055c-4381-be57-5046dce42d1e")
 		)
 		(pin "7"
-			(uuid "b8e6acee-af0e-4aad-b28d-38e5827787a2")
+			(uuid "b8e6acee-af0e-4aad-b28d-38e5827787a3")
 		)
 		(pin "6"
-			(uuid "7a5f11b6-8256-4fee-9748-8bfdc2921db9")
+			(uuid "7a5f11b6-8256-4fee-9748-8bfdc2921dba")
 		)
 		(pin "5"
-			(uuid "8861c409-241c-4d86-b3b0-686475da731b")
+			(uuid "8861c409-241c-4d86-b3b0-686475da731c")
 		)
 		(pin "11"
-			(uuid "0fb6a3e6-375b-4ed1-a367-0b83558393c0")
+			(uuid "0fb6a3e6-375b-4ed1-a367-0b83558393c1")
 		)
 		(pin "4"
-			(uuid "e78b0b4e-4bfb-43b6-843e-d947af34ccc3")
+			(uuid "e78b0b4e-4bfb-43b6-843e-d947af34ccc4")
 		)
 		(pin "3"
-			(uuid "90441a5d-23db-41e5-a351-d7031cfe1f16")
+			(uuid "90441a5d-23db-41e5-a351-d7031cfe1f17")
 		)
 		(instances
 			(project "Servo"
@@ -13474,16 +13514,16 @@
 			)
 		)
 		(pin "2"
-			(uuid "98949f03-9082-4695-b607-85235e99caef")
+			(uuid "98949f03-9082-4695-b607-85235e99caf0")
 		)
 		(pin "13"
-			(uuid "4e85661a-22da-4fa9-a3a0-96a6cb2ae502")
+			(uuid "4e85661a-22da-4fa9-a3a0-96a6cb2ae503")
 		)
 		(pin "1"
-			(uuid "c739e4c1-0d55-4ea7-98c8-8827b9833bb4")
+			(uuid "c739e4c1-0d55-4ea7-98c8-8827b9833bb5")
 		)
 		(pin "14"
-			(uuid "35070e26-f19c-4d2c-9035-f4cf893c9a35")
+			(uuid "35070e26-f19c-4d2c-9035-f4cf893c9a36")
 		)
 		(pin "9"
 			(uuid "9f32c1d6-0f3f-43c7-893c-ee500781529f")
@@ -13492,28 +13532,28 @@
 			(uuid "5b0f627a-0bb1-400a-bfc6-b83a2ae5c6e4")
 		)
 		(pin "12"
-			(uuid "a7de92e9-d161-49ae-bea0-19a4cac83387")
+			(uuid "a7de92e9-d161-49ae-bea0-19a4cac83388")
 		)
 		(pin "10"
 			(uuid "9bdcd29d-055c-4381-be57-5046dce42d1f")
 		)
 		(pin "7"
-			(uuid "b8e6acee-af0e-4aad-b28d-38e5827787a3")
+			(uuid "b8e6acee-af0e-4aad-b28d-38e5827787a4")
 		)
 		(pin "6"
-			(uuid "7a5f11b6-8256-4fee-9748-8bfdc2921dba")
+			(uuid "7a5f11b6-8256-4fee-9748-8bfdc2921dbb")
 		)
 		(pin "5"
-			(uuid "8861c409-241c-4d86-b3b0-686475da731c")
+			(uuid "8861c409-241c-4d86-b3b0-686475da731d")
 		)
 		(pin "11"
-			(uuid "0fb6a3e6-375b-4ed1-a367-0b83558393c1")
+			(uuid "0fb6a3e6-375b-4ed1-a367-0b83558393c2")
 		)
 		(pin "4"
-			(uuid "e78b0b4e-4bfb-43b6-843e-d947af34ccc4")
+			(uuid "e78b0b4e-4bfb-43b6-843e-d947af34ccc5")
 		)
 		(pin "3"
-			(uuid "90441a5d-23db-41e5-a351-d7031cfe1f17")
+			(uuid "90441a5d-23db-41e5-a351-d7031cfe1f18")
 		)
 		(instances
 			(project "Servo"
@@ -13752,6 +13792,83 @@
 			(project "Servo"
 				(path "/58d7cc26-6d5c-46aa-beae-9fc84a579b6c"
 					(reference "H2")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:VEE")
+		(at 83.82 115.57 180)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "96483092-7aa4-473c-b837-0f57cb4278b5")
+		(property "Reference" "#PWR042"
+			(at 83.82 111.76 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "VSS"
+			(at 83.82 120.015 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "PCM_fab:Conn_JST_SH_01x04_Vertical_SMD"
+			(at 83.82 115.57 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 83.82 115.57 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"VEE\""
+			(at 83.82 115.57 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "0e11a405-3fd1-47e7-84ae-0263d4f96516")
+		)
+		(instances
+			(project "Servo"
+				(path "/58d7cc26-6d5c-46aa-beae-9fc84a579b6c"
+					(reference "#PWR042")
 					(unit 1)
 				)
 			)
@@ -14665,90 +14782,6 @@
 			(project "Servo"
 				(path "/58d7cc26-6d5c-46aa-beae-9fc84a579b6c"
 					(reference "#FLG03")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "PCM_SL_Pin_Headers:PINHD_1x3_Male")
-		(at 275.59 140.97 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "c0d02681-0421-46a2-9b82-e520861f4468")
-		(property "Reference" "J1"
-			(at 269.24 146.685 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Value" "5V_Supply"
-			(at 269.24 149.225 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Footprint" "Connector_PinHeader_2.54mm:PinHeader_1x03_P2.54mm_Vertical"
-			(at 276.86 146.05 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 275.59 132.08 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Pin Header male with pin space 2.54mm. Pin Count -3"
-			(at 275.59 140.97 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "3c4a9ccb-c411-4069-8011-00282683438a")
-		)
-		(pin "2"
-			(uuid "429a6b46-8f36-4b02-852a-0e6a1a111b90")
-		)
-		(pin "3"
-			(uuid "ad8d0af2-1f8e-4c29-bfc3-0c1eb3f9567f")
-		)
-		(instances
-			(project "Servo"
-				(path "/58d7cc26-6d5c-46aa-beae-9fc84a579b6c"
-					(reference "J1")
 					(unit 1)
 				)
 			)
@@ -16428,6 +16461,91 @@
 		)
 	)
 	(symbol
+		(lib_id "PCM_SL_Pin_Headers:PINHD_1x3_Male")
+		(at 276.86 140.97 0)
+		(mirror x)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "f0868e8b-a9c2-449a-8ec8-d32ee2d4b9dc")
+		(property "Reference" "J1"
+			(at 268.605 148.59 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "5V_Supply"
+			(at 268.605 146.05 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Connector_PinHeader_2.54mm:PinHeader_1x03_P2.54mm_Vertical"
+			(at 278.13 135.89 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 276.86 149.86 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Pin Header male with pin space 2.54mm. Pin Count -3"
+			(at 276.86 140.97 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "b5dadee9-29e4-473d-8385-a09e273d5d91")
+		)
+		(pin "2"
+			(uuid "6e0083e8-07ff-4b28-8272-973afb43d4ea")
+		)
+		(pin "3"
+			(uuid "b0d19867-37e0-4155-8c6e-780db81a150a")
+		)
+		(instances
+			(project "Servo"
+				(path "/58d7cc26-6d5c-46aa-beae-9fc84a579b6c"
+					(reference "J1")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
 		(lib_id "PCM_Amplifier_Operational_AKL:TL084CN")
 		(at 99.06 44.45 0)
 		(unit 1)
@@ -16537,84 +16655,6 @@
 			(project "Servo"
 				(path "/58d7cc26-6d5c-46aa-beae-9fc84a579b6c"
 					(reference "U1")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "PCM_SparkFun-PowerSymbol:GND")
-		(at 83.82 115.57 0)
-		(mirror y)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "f225d401-f8b5-410c-ac56-50e3f2c65c31")
-		(property "Reference" "#PWR011"
-			(at 83.82 121.92 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "GND"
-			(at 83.82 119.38 0)
-			(show_name no)
-			(do_not_autoplace yes)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 83.82 115.57 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 83.82 115.57 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
-			(at 83.82 124.46 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "beff2c41-db20-4a4c-850f-fcfd184f0833")
-		)
-		(instances
-			(project "Servo"
-				(path "/58d7cc26-6d5c-46aa-beae-9fc84a579b6c"
-					(reference "#PWR011")
 					(unit 1)
 				)
 			)
@@ -17315,6 +17355,83 @@
 			(project "Servo"
 				(path "/58d7cc26-6d5c-46aa-beae-9fc84a579b6c"
 					(reference "R25")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:VSS")
+		(at 74.93 133.35 90)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "fc8f326d-6c13-43f7-b50a-fd39cbf1f44a")
+		(property "Reference" "#PWR015"
+			(at 78.74 133.35 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "VSS"
+			(at 69.85 133.35 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 74.93 133.35 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 74.93 133.35 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"VSS\""
+			(at 74.93 133.35 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "68fa68ab-ed7b-493d-8440-056d8936bf1b")
+		)
+		(instances
+			(project "Servo"
+				(path "/58d7cc26-6d5c-46aa-beae-9fc84a579b6c"
+					(reference "#PWR015")
 					(unit 1)
 				)
 			)
