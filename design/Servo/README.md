@@ -1,3 +1,25 @@
+# 12-08-26 - 19:44
+- fix: rm bridge
+
+<table>
+  <tr>
+    <th align="center">Schematic Render</th>
+    <th align="center">Top Copper</th>
+    <th align="center">Bottom Copper</th>
+  </tr>
+  <tr>
+    <td align="center">
+      <img src="logfile/12-08-26_1944_schematic.svg" width="280" alt="KiCad schematic">
+    </td>
+    <td align="center">
+      <img src="logfile/12-08-26_1944_top.svg" width="280" alt="Top Copper">
+    </td>
+    <td align="center">
+      <img src="logfile/12-08-26_1944_bottom.svg" width="280" alt="Bottom copper routing">
+    </td>
+  </tr>
+</table>
+
 # 12-08-26 - 19:28
 - feat: Add resistor as a bridge
 
