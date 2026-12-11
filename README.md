@@ -18,41 +18,50 @@ The project explores analog control theory, state estimation, operational amplif
   </tr>
   <tr>
     <td align="center">
-      <img src="design/Output_SE/exports/Output_SE_schematic.png" width="280" alt="KiCad schematic">
+      <img src="design/Servo/exports/PCB_schematic.png" width="280" alt="KiCad schematic">
     </td>
     <td align="center">
-      <img src="design/Output_SE/exports/Output_SE_3D.png" width="280" alt="KiCad PCB 3D render">
+      <img src="design/Servo/exports/PCB_3D.png" width="280" alt="KiCad PCB 3D render">
     </td>
     <td align="center">
-      <img src="design/Output_SE/exports/Output_SE_top.svg" width="280" alt="Top copper routing">
+      <img src="design/Servo/exports/PCB_top.svg" width="280" alt="Top copper routing">
     </td>
   </tr>
 </table>
 
 ## Directory structure
+
 ```
+
+├── code
+│   └── Encoder
+│       ├── Core
+│       │   ├── Inc
+│       │   │   ├── main.h
+│       │   │   ├── stm32h5xx_hal_conf.h
+│       │   │   └── stm32h5xx_it.h
+│       │   └── Src
+│       │       ├── main.c
+│       │       ├── stm32h5xx_hal_msp.c
+│       │       ├── stm32h5xx_it.c
+│       │       ├── syscalls.c
+│       │       ├── sysmem.c
+│       │       └── system_stm32h5xx.c
+│       ├── Encoder.ioc
+│       ├── README.md
 ├── design
 │   ├── KicadLib
-│   ├── Output_Diff
-│   │   ├── exports
-│   │   │   ├── Output_Diff_3D.png
-│   │   │   ├── Output_Diff_schematic.pdf
-│   │   ├── Output_Diff.kicad_pcb
-│   │   ├── Output_Diff.kicad_pro
-│   │   ├── Output_Diff.kicad_sch
-│   ├── Output_SE
-│   │   ├── exports
-│   │   │   ├── Output_SE_3D.png
-│   │   │   ├── Output_SE_schematic.pdf
-│   │   ├── Output_SE.kicad_pcb
-│   │   ├── Output_SE.kicad_pro
-│   │   ├── Output_SE.kicad_sch
-│   └── Xport.py
-├── doc
+│   │   └── STM32-Pill
+│   └── Servo
+│       ├── exports
+│       ├── logfile
+│       ├── README.md
+│       ├── Servo.kicad_pcb
+│       ├── Servo.kicad_pro
+│       ├── Servo.kicad_sch
 ├── README.md
-└── src
-
-
+└── sim
+    └── ControlII.txt
 ```
 - `Output_SE.kicad_sch` / `.kicad_pcb` / `.kicad_pro` — KiCad design for single-ended output
 - `Output_Diff.kicad_sch` / `.kicad_pcb` / `.kicad_pro` — KiCad design for differential output
