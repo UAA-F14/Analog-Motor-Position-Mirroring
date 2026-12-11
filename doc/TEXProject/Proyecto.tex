@@ -1,0 +1,380 @@
+\documentclass[pdflatex,sn-mathphys-num]{sn-jnl}% Math and Physical Sciences Numbered
+
+\input{generalconfig.tex} % Necessary line to avoid errors with the next line of code (begin document)
+
+\usepackage{xcolor}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.17}
+\usepackage{circuitikz}
+\usepackage{booktabs}
+\usepackage{float}
+\usetikzlibrary{arrows.meta,positioning,shapes.geometric,calc}
+%% Marcador para datos pendientes de medir/llenar (se imprime en rojo).
+%% Cuando esté todo confirmado, cambien a: \newcommand{\dato}[1]{#1}
+\newcommand{\dato}[1]{\textcolor{red}{#1}}
+%% Imagen con respaldo: si el archivo aún no existe, dibuja un recuadro rojo en lugar de marcar error.
+\newcommand{\figura}[2]{\IfFileExists{#2}%
+  {\includegraphics[width=#1\linewidth]{#2}}%
+  {\fbox{\parbox[c][3.5cm][c]{#1\linewidth}{\centering\textcolor{red}{Pendiente: \texttt{\detokenize{#2}}}}}}}
+%% Por si generalconfig carga babel en español: nombres de flotantes en inglés
+\makeatletter
+\@ifpackageloaded{babel}{\AtBeginDocument{\renewcommand{\figurename}{Fig.}\renewcommand{\tablename}{Table}}}{}
+\makeatother
+
+%% ---------------------------------------------------------------------------
+%% Valores de diseño (todos verificados numéricamente)
+%% Planta identificada (encoder): K = 2.16 (rad/s)/V, tau = 31.1 ms (FOPDT sin retardo)
+%% 1 V = 30 grados  ->  1.9099 V/rad ;  a = 32.15 1/s ; beta = 132.6 (V/s^2)/V
+%% Diseño: zeta = 0.7, wn = 30 rad/s, observador doble en -120 rad/s
+%% K = [6.785 0.0742] ; L = [207.8 ; 7717] ; Gc(s) = (1983 s + 97704)/(s^2 + 249.8 s + 17346)
+%% Circuito Rev D: C1 = C2 = 470 nF, sigma = 10, Rf = 100k
+%% Lo que está en \dato{...} (rojo) son mediciones que faltan: sustituir y quitar el rojo.
+%% ---------------------------------------------------------------------------
+
+\begin{document}
+
+\title[Article Title]{Mirror-Mode Position Control of a DC Gear Motor by Pole Placement with a Full-Order Observer, Implemented with Operational Amplifiers}
+
+\author[1]{\fnm{Contreras R.} \sur{Orlando}}
+\author[1]{\fnm{García B.} \sur{Iker}}
+\author[1]{\fnm{Lara H.} \sur{Kevin}}
+
+\affil[1]{\orgdiv{Departamento de Sistemas Electrónicos},
+\orgname{Universidad Autónoma de Aguascalientes},
+\orgaddress{\street{Av. Universidad 940}, \city{Aguascalientes}, \postcode{20131}, \state{Aguascalientes}, \country{México}}}
+
+\email{\{al348390, al307630, al464376\}@edu.uaa.mx}
+
+\abstract{A DC gear motor was made to mirror the angle of a reference potentiometer using an analog state-feedback controller with a full-order observer designed by pole placement. Controller and observer poles were placed to achieve the desired transient response, equivalent to a filtered lead compensator. Simulations predict small overshoot, fast settling, no actuator saturation for small reference steps, and low steady-state error under measured dry friction. The controller and observer were built entirely with operational amplifiers, with the velocity state scaled to remain within the supply rails, and a complementary power stage inside the op-amp loop. Since the shaft carries no potentiometer, a microcontroller reads the encoder in hardware quadrature mode and outputs the angle via its DAC, while the control law itself remains fully analog.}
+
+\keywords{State space, Pole placement, State observer, Separation principle, DC motor, System identification, Analog computer, Operational amplifiers, Encoder.}
+
+\maketitle
+
+\section{Introduction}\label{sec1}
+
+\textbf{State-space model.} A linear time-invariant plant is described by $\dot{x}=Ax+Bu$, $y=Cx$, where $x$ is the state vector, the minimum set of variables that, together with the input, determines the future evolution of the system. For a position servo the natural states are the shaft position and velocity.
+
+\textbf{Pole placement.} With full state feedback $u=-Kx$ the closed-loop matrix is $A-BK$. If the pair $(A,B)$ is controllable, i.e.\ $\operatorname{rank}[B\;\;AB\;\cdots]=n$, the eigenvalues of $A-BK$ can be placed anywhere by choosing $K$, for instance with Ackermann's formula \cite{ogata}. For a servo the reference enters as $u=k_1 r-Kx$, which for a type-1 plant gives zero steady-state error.
+
+\textbf{State observer.} When not all states are measured, a full-order (Luenberger) observer
+\begin{equation}
+\dot{\hat x}=A\hat x+Bu+L\,(y-C\hat x)
+\label{eq:obs}
+\end{equation}
+reconstructs them: it is a model of the plant driven by the same input and corrected by the output error. The estimation error $\tilde x=x-\hat x$ obeys $\dot{\tilde x}=(A-LC)\tilde x$, so if $(A,C)$ is observable its poles can also be placed arbitrarily with $L$. The observer is usually made 3--5 times faster than the controller.
+
+\textbf{Separation principle.} With $u=k_1r-K\hat x$ the characteristic polynomial of the complete system (plant plus observer) is the product $\det(sI-A+BK)\cdot\det(sI-A+LC)$: controller and observer can be designed independently. Seen from outside, observer and controller form a single dynamic compensator $u=-G_c(s)\,y$ with
+\begin{equation}
+G_c(s)=K\,(sI-A+LC+BK)^{-1}L .
+\label{eq:gc}
+\end{equation}
+
+\textbf{Analog implementation.} Each state equation of the observer is an integral of a weighted sum of signals, which is exactly what an inverting op-amp integrator computes: $v_o=-\frac{1}{C}\int\sum v_i/R_i\,dt$. Every coefficient of the design therefore becomes a ratio $1/RC$ or $R_f/R_i$, and the whole controller can be built as a small analog computer.
+
+\section{Objective}
+
+To design, simulate and implement with operational amplifiers a pole-placement controller with a full-order state observer that makes a DC motor shaft follow the angle of a reference potentiometer, meeting $M_p\le10\,\%$, $t_s(2\,\%)\le1$\,s and a steady-state error $\le\pm2^\circ$ for $\pm1$\,V steps, with observer poles at least three times faster than the controller poles and without sustained actuator saturation for $\pm1$\,V steps.
+
+\section{Materials and Methodology}
+
+\begin{itemize}
+    \item DC gear motor JGA25-370, 12\,V, gearbox 1:46.8, Hall encoder 
+    \item 3 $\times$ TL084 operational amplifiers, $\pm12$\,V supply
+    \item TIP41C/TIP42C , 1N4004 diodes
+    \item 1\,\% metal-film resistors, 470\,nF film capacitors for the integrators
+    \item 10\,k$\Omega$ linear potentiometer (reference), two push-buttons (integrator reset)
+    \item WeAct Black Pill STM32H523CE (encoder interface and DAC), STM32CubeIDE
+    \item Laboratory dual supply, oscilloscope, digital multimeter
+    \item MATLAB (design and simulation) and Falstad (circuit-level simulation)
+\end{itemize}
+
+\subsection{Part 1: System overview}
+
+Fig.~\ref{fig:blocks} shows the architecture. The reference $r$ comes from a potentiometer supplied with $\pm5$\,V, so that $\pm5\,\text{V}=\pm150^\circ$ ($1\,\text{V}=30^\circ$). Since the course allowed the shaft to remain free, the position is measured with the motor's own encoder: the STM32 counts the A/B pulses in hardware and writes the angle, with the same $1\,\text{V}=30^\circ$ scale, to its DAC; an op-amp stage (U1B) shifts the 0.2--3.1\,V DAC range to $\pm5.4$\,V. From that point on, everything is analog: the observer estimates position $\hat x_1$ and velocity $\hat x_2$ from $y$ and $u$, the controller computes $u=k_1(r-\hat x_1)-k_2\hat x_2$ and the power stage applies $u$ to the motor.
+
+\begin{figure}[!h]
+\centering
+\begin{tikzpicture}[node distance=4mm and 5mm, every node/.style={font=\small},
+  box/.style={draw, rounded corners=2pt, minimum height=9mm, align=center, fill=blue!5},
+  pw/.style={draw, rounded corners=2pt, minimum height=9mm, align=center, fill=orange!12},
+  dg/.style={draw, rounded corners=2pt, minimum height=9mm, align=center, fill=green!8},
+  >={Latex[length=2mm]}]
+  \node[box] (ref) {Reference\\pot $r$};
+  \node[box, right=of ref] (ctl) {Controller\\$k_1(r-\hat x_1)-k_2\hat x_2$};
+  \node[pw, right=of ctl] (pwr) {Power stage\\TIP41/42};
+  \node[pw, right=of pwr] (mot) {Motor\\JGA25-370};
+  \node[dg, below=9mm of mot] (enc) {Encoder +\\STM32 (DAC)};
+  \node[box, left=of enc] (u1b) {U1B\\level shift $\to y$};
+  \node[box, left=of u1b] (obs) {Observer\\$\hat x_1,\ \hat x_2$};
+  \draw[->] (ref)--(ctl);
+  \draw[->] (ctl)--node[above]{$u$}(pwr);
+  \draw[->] (pwr)--(mot);
+  \draw[->] (mot)--(enc);
+  \draw[->] (enc)--(u1b);
+  \draw[->] (u1b)--node[above]{$y$}(obs);
+  % salida del observer -> controller (vertical, lado izquierdo)
+  \coordinate (oo) at ($(obs.north)+(-0.5,0)$);
+  \draw[->] (oo) -- node[left, font=\scriptsize]{$\hat x_1,\hat x_2$} (oo |- ctl.south);
+  % u -> observer (entra por el lado derecho)
+  \draw[->] ($(pwr.south)+(-0.3,0)$) -- ++(0,-0.45) -|
+    node[pos=0.25,above,font=\scriptsize]{$u$} ($(obs.north)+(0.5,0)$);
+\end{tikzpicture}
+\caption{Block diagram of the mirror-mode servo. Only the encoder interface (green) is digital; the observer, controller and power stage are analog.}
+\label{fig:blocks}
+\end{figure}
+
+\subsection{Part 2: Second-order model}
+
+For an armature-controlled DC motor, $J\dot\omega=K_ti-b\,\omega$ and $L_a\,di/dt=u-R_ai-K_e\omega$. When the electrical time constant $\tau_e=L_a/R_a$ is much smaller than the mechanical one, the current follows the voltage almost instantly, $i\approx(u-K_e\omega)/R_a$, and the velocity becomes a first-order system. Writing the output position $y$ in volts of the sensor and taking $x_1=y$, $x_2=\dot y$,
+\begin{equation}
+\ddot y=-a\,\dot y+\beta\,u,\qquad
+A=\begin{bmatrix}0&1\\0&-a\end{bmatrix},\;
+B=\begin{bmatrix}0\\ \beta\end{bmatrix},\;
+C=\begin{bmatrix}1&0\end{bmatrix},
+\label{eq:model}
+\end{equation}
+so that $G(s)=Y(s)/U(s)=\beta/[s(s+a)]$, where $1/a$ is the mechanical time constant and $\beta/a$ the steady-state speed per volt. 
+
+\subsection{Part 3: Identification with the encoder}
+
+\textbf{Calibration of the encoder.} With an Arduino Uno counting channel A on rising edges, the encoder gives 11 pulses per motor revolution. Ten turns of the output shaft gave 5155 pulses against 5148 expected, which confirms the gear ratio 1:46.8 and gives 514.8 pulses per output revolution on one channel (2059.2 in $\times4$ quadrature).
+
+\textbf{Step tests.} The motor was switched from rest to 12\,V by a relay (normally-open contact), and the speed was computed from the period between pulses with a 5-sample median filter (to remove false pulses at 12\,V), sampled every 5\,ms. Three runs at 12\,V and one at 3\,V were fitted with a first-order model and with a first-order-plus-dead-time (FOPDT) model, all with $R^2>0.996$ (Table~\ref{tab:id}).
+
+\begin{table}[!h]
+\centering
+\small
+\caption{Identification results (velocity of the output shaft in rad/s, input in V).}
+\label{tab:id}
+\begin{tabular}{p{2.2cm} p{2.2cm} p{2.2cm} p{2.0cm} p{2.4cm}}
+\toprule
+\textbf{Model / test} & $K$ [(rad/s)/V] & $\tau$ [ms] & $L$ [ms] & \textbf{Remark}\\
+\midrule
+First order, 12\,V & $2.134\pm0.025$ & $40.8\pm0.5$ & -- & absorbs the dead time\\
+FOPDT, 12\,V & $2.106\pm0.026$ & $31.1\pm0.6$ & $8.2\pm0.5$ & best fit\\
+FOPDT, 3\,V & 1.928 & 30.0 & 7.8 & same dynamics\\
+Speed vs.\ voltage & $2.16\,(V-0.31)$ & -- & -- & dry friction $\approx0.31$\,V\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The no-load speed at 12\,V is 24.8--25.3\,rad/s (237--242\,rpm), not the 130\,rpm printed on the label. The dead time $L\approx8$\,ms is practically independent of the voltage, which points to the closing time of the relay contact rather than to the motor (the electrical pole is about 1\,ms); for this reason the plant time constant is taken from the FOPDT fit, $\tau=31.1$\,ms, and the dead time is excluded, since in the final circuit the motor is driven by a linear stage. The gain is taken from the speed--voltage line, $K=2.16$\,(rad/s)/V, which already separates the friction offset; at 12\,V it predicts $2.16\,(12-0.31)/12=2.10$\,(rad/s)/V, consistent with the step fits. It was also observed that the first run with a cold motor is slower, so the motor was warmed up before the measurements.
+
+\textbf{Conversion to the sensor scale.} With $1\,\text{V}=30^\circ$, one radian corresponds to $180/(30\pi)=1.910$\,V. Then
+\[
+a=\frac{1}{\tau}=32.15\ \text{s}^{-1},\qquad \frac{\beta}{a}=2.16\times1.910=4.125\ \frac{\text{V/s}}{\text{V}},\qquad \beta=132.6\ \frac{\text{V/s}^2}{\text{V}},
+\]
+\begin{equation}
+G(s)=\frac{Y(s)}{U(s)}=\frac{132.6}{s^2+32.15\,s}.
+\label{eq:plant}
+\end{equation}
+
+\textbf{Ramp method.} The document's method applies an open-loop step $U$ and fits the position $y(t)=(\beta U/a)\,[t-(1-e^{-at})/a]$, whose asymptote is a ramp of slope $S=\beta U/a$ that crosses the time axis at $t_0=1/a$. Because the encoder position is the cumulative pulse count, the same recordings provide this curve without the mechanical stops of a potentiometer. The ramp fit gave $S=\dato{\_\_}$\,V/s and $t_0=\dato{\_\_}$\,ms for $U=12$\,V, i.e.\ $a=\dato{\_\_}$\,s$^{-1}$ and $\beta=\dato{\_\_}$, to be compared with the values above (least-squares fit in MATLAB).
+
+\subsection{Part 4: Controllability and observability}
+
+\[
+\mathcal{C}=[B\;\;AB]=\begin{bmatrix}0&132.6\\132.6&-4265\end{bmatrix},\quad \det\mathcal{C}=-\beta^2=-17\,595\neq0;\qquad
+\mathcal{O}=\begin{bmatrix}C\\CA\end{bmatrix}=I_2,\quad \det\mathcal{O}=1 .
+\]
+Both matrices have rank 2 (\texttt{rank(ctrb(A,B))} and \texttt{rank(obsv(A,C))} in MATLAB). The plant is controllable, so the voltage can place both closed-loop poles; and observable, so the velocity, which is not measured, can be reconstructed from the position alone. If only the velocity were measured, $\mathcal{O}$ would be singular: the position could not be recovered.
+
+\subsection{Part 5: Controller design}
+
+With $u=k_1(r-\hat x_1)-k_2\hat x_2$ and $\hat x=x$, the closed-loop polynomial is $s^2+(a+\beta k_2)s+\beta k_1$. The specifications $M_p\le10\,\%$ ($\zeta\ge0.59$) and $t_s\le1$\,s led to $\zeta=0.7$ ($M_p=4.6\,\%$). The natural frequency was chosen as $\omega_n=30$\,rad/s for two reasons: $2\zeta\omega_n>a$ keeps $k_2$ positive (it needs $\omega_n>23$\,rad/s), and $k_1<10$ avoids saturating the actuator on a 1\,V step (it needs $\omega_n<36$\,rad/s). Matching $s^2+42s+900$:
+\[
+k_1=\frac{\omega_n^2}{\beta}=\frac{900}{132.6}=6.785,\qquad k_2=\frac{2\zeta\omega_n-a}{\beta}=\frac{42-32.15}{132.6}=0.0742,
+\]
+which \texttt{acker(A,B,pc)} reproduces; \texttt{eig(A-B*K)} $=-21\pm j21.4$. The predicted settling time is $4/(\zeta\omega_n)=0.19$\,s.
+
+\subsection{Part 6: Observer design}
+
+The error polynomial is $s^2+(a+l_1)s+(a\,l_1+l_2)$. A double pole at $-120$\,rad/s (four times $\omega_n$) gives $(s+120)^2=s^2+240s+14\,400$ and
+\[
+l_1=240-32.15=207.8,\qquad l_2=14\,400-32.15\times207.8=7717 ,
+\]
+in agreement with \texttt{L = acker(A',C',po)'}; \texttt{eig(A-L*C)} $=-120,-120$. The complete closed-loop polynomial is
+\[
+s^4+282\,s^3+25\,380\,s^2+820\,800\,s+1.296\times10^7=(s^2+42s+900)(s+120)^2,
+\]
+which verifies the separation principle.
+
+\subsection{Part 7: Equivalent compensator}
+
+Evaluating Eq.~\eqref{eq:gc} (\texttt{tf(ss(A-L*C-B*K,L,K,0))}),
+\begin{equation}
+G_c(s)=\frac{1983\,s+97\,704}{s^2+249.8\,s+17\,346},
+\label{eq:gcnum}
+\end{equation}
+with one zero at $-49.3$, two poles at $-124.9\pm j41.7$ and $G_c(0)=5.63$. The observer plus state feedback is therefore equivalent to a lead (PD-type) network whose derivative action is filtered by two fast poles: the observer is a way of differentiating the position without amplifying its noise. $G_c(0)$ is the static stiffness of the loop: at rest $u=G_c(0)(r-y)$, so a dry friction of $u_{dz}$ leaves an error of at most $u_{dz}/G_c(0)=0.31/5.63=0.055$\,V $=1.65^\circ$, inside the $\pm2^\circ$ specification.
+
+\subsection{Part 8: Simulation}
+
+The design was simulated in MATLAB (\texttt{ctrb}, \texttt{obsv}, \texttt{acker}, \texttt{eig}, $G_c(s)$, closed loop with observer) and, at component level, with the exact resistor and capacitor values of the circuit, including actuator saturation at $\pm10.5$\,V and Coulomb friction of 0.31\,V. The same circuit was built in Falstad with the plant emulated by two op-amp integrators. Fig.~\ref{fig:step} and Table~\ref{tab:sim} summarize the results.
+
+\begin{figure}[!h]
+\centering
+\begin{tikzpicture}
+\begin{axis}[scaled x ticks=false, xticklabel style={/pgf/number format/fixed}, width=0.48\linewidth, height=5.2cm, xmin=0, xmax=0.6, ymin=0, ymax=1.15,
+  xlabel={Time (s)}, ylabel={$y$ (V)}, grid=both, grid style={dashed,gray!30},
+  legend pos=south east, legend style={font=\scriptsize}]
+  \addplot[thick, blue] coordinates {(0.0000,0.0000) (0.0050,0.0105) (0.0100,0.0392) (0.0150,0.0819) (0.0200,0.1352) (0.0250,0.1959) (0.0300,0.2615) (0.0350,0.3296) (0.0400,0.3984) (0.0450,0.4664) (0.0500,0.5323) (0.0550,0.5952) (0.0600,0.6544) (0.0650,0.7093) (0.0700,0.7597) (0.0750,0.8054) (0.0800,0.8464) (0.0850,0.8826) (0.0900,0.9144) (0.0950,0.9419) (0.1000,0.9653) (0.1050,0.9850) (0.1100,1.0012) (0.1150,1.0143) (0.1200,1.0246) (0.1250,1.0325) (0.1300,1.0381) (0.1350,1.0420) (0.1400,1.0442) (0.1450,1.0451) (0.1500,1.0449) (0.1550,1.0439) (0.1600,1.0421) (0.1650,1.0398) (0.1700,1.0372) (0.1750,1.0343) (0.1800,1.0312) (0.1850,1.0281) (0.1900,1.0250) (0.1950,1.0220) (0.2000,1.0191) (0.2050,1.0164) (0.2100,1.0139) (0.2150,1.0115) (0.2200,1.0094) (0.2250,1.0075) (0.2300,1.0058) (0.2350,1.0043) (0.2400,1.0030) (0.2450,1.0019) (0.2500,1.0009) (0.2550,1.0001) (0.2600,0.9995) (0.2650,0.9990) (0.2700,0.9986) (0.2750,0.9983) (0.2800,0.9981) (0.2850,0.9980) (0.2900,0.9980) (0.2950,0.9980) (0.3000,0.9980) (0.3050,0.9981) (0.3100,0.9982) (0.3150,0.9983) (0.3200,0.9984) (0.3250,0.9985) (0.3300,0.9987) (0.3350,0.9988) (0.3400,0.9990) (0.3450,0.9991) (0.3500,0.9992) (0.3550,0.9993) (0.3600,0.9994) (0.3650,0.9995) (0.3700,0.9996) (0.3750,0.9997) (0.3800,0.9998) (0.3850,0.9998) (0.3900,0.9999) (0.3950,0.9999) (0.4000,1.0000) (0.4050,1.0000) (0.4100,1.0000) (0.4150,1.0001) (0.4200,1.0001) (0.4250,1.0001) (0.4300,1.0001) (0.4350,1.0001) (0.4400,1.0001) (0.4450,1.0001) (0.4500,1.0001) (0.4550,1.0001) (0.4600,1.0001) (0.4650,1.0001) (0.4700,1.0001) (0.4750,1.0001) (0.4800,1.0001) (0.4850,1.0000) (0.4900,1.0000) (0.4950,1.0000) (0.5000,1.0000) (0.5050,1.0000) (0.5100,1.0000) (0.5150,1.0000) (0.5200,1.0000) (0.5250,1.0000) (0.5300,1.0000) (0.5350,1.0000) (0.5400,1.0000) (0.5450,1.0000) (0.5500,1.0000) (0.5550,1.0000) (0.5600,1.0000) (0.5650,1.0000) (0.5700,1.0000) (0.5750,1.0000) (0.5800,1.0000) (0.5850,1.0000) (0.5900,1.0000) (0.5950,1.0000)};
+  \addlegendentry{no friction}
+  \addplot[thick, red, dashed] coordinates {(0.0000,0.0000) (0.0050,0.0100) (0.0100,0.0373) (0.0150,0.0780) (0.0200,0.1286) (0.0250,0.1863) (0.0300,0.2484) (0.0350,0.3130) (0.0400,0.3781) (0.0450,0.4424) (0.0500,0.5047) (0.0550,0.5641) (0.0600,0.6200) (0.0650,0.6719) (0.0700,0.7194) (0.0750,0.7625) (0.0800,0.8011) (0.0850,0.8353) (0.0900,0.8652) (0.0950,0.8910) (0.1000,0.9131) (0.1050,0.9315) (0.1100,0.9468) (0.1150,0.9591) (0.1200,0.9687) (0.1250,0.9761) (0.1300,0.9814) (0.1350,0.9850) (0.1400,0.9870) (0.1450,0.9878) (0.1500,0.9879) (0.1550,0.9879) (0.1600,0.9879) (0.1650,0.9879) (0.1700,0.9879) (0.1750,0.9879) (0.1800,0.9879) (0.1850,0.9879) (0.1900,0.9879) (0.1950,0.9879) (0.2000,0.9879) (0.2050,0.9879) (0.2100,0.9879) (0.2150,0.9879) (0.2200,0.9879) (0.2250,0.9879) (0.2300,0.9879) (0.2350,0.9879) (0.2400,0.9879) (0.2450,0.9879) (0.2500,0.9879) (0.2550,0.9879) (0.2600,0.9879) (0.2650,0.9879) (0.2700,0.9879) (0.2750,0.9879) (0.2800,0.9879) (0.2850,0.9879) (0.2900,0.9879) (0.2950,0.9879) (0.3000,0.9879) (0.3050,0.9879) (0.3100,0.9879) (0.3150,0.9879) (0.3200,0.9879) (0.3250,0.9879) (0.3300,0.9879) (0.3350,0.9879) (0.3400,0.9879) (0.3450,0.9879) (0.3500,0.9879) (0.3550,0.9879) (0.3600,0.9879) (0.3650,0.9879) (0.3700,0.9879) (0.3750,0.9879) (0.3800,0.9879) (0.3850,0.9879) (0.3900,0.9879) (0.3950,0.9879) (0.4000,0.9879) (0.4050,0.9879) (0.4100,0.9879) (0.4150,0.9879) (0.4200,0.9879) (0.4250,0.9879) (0.4300,0.9879) (0.4350,0.9879) (0.4400,0.9879) (0.4450,0.9879) (0.4500,0.9879) (0.4550,0.9879) (0.4600,0.9879) (0.4650,0.9879) (0.4700,0.9879) (0.4750,0.9879) (0.4800,0.9879) (0.4850,0.9879) (0.4900,0.9879) (0.4950,0.9879) (0.5000,0.9879) (0.5050,0.9879) (0.5100,0.9879) (0.5150,0.9879) (0.5200,0.9879) (0.5250,0.9879) (0.5300,0.9879) (0.5350,0.9879) (0.5400,0.9879) (0.5450,0.9879) (0.5500,0.9879) (0.5550,0.9879) (0.5600,0.9879) (0.5650,0.9879) (0.5700,0.9879) (0.5750,0.9879) (0.5800,0.9879) (0.5850,0.9879) (0.5900,0.9879) (0.5950,0.9879)};
+  \addlegendentry{friction 0.31 V}
+  \addplot[gray, densely dotted, domain=0:0.6] {1.02}; \addplot[gray, densely dotted, domain=0:0.6] {0.98};
+\end{axis}
+\end{tikzpicture}\hfill
+\begin{tikzpicture}
+\begin{axis}[scaled x ticks=false, xticklabel style={/pgf/number format/fixed}, width=0.48\linewidth, height=5.2cm, xmin=0, xmax=0.6,
+  xlabel={Time (s)}, ylabel={$u$ (V)}, grid=both, grid style={dashed,gray!30},
+  legend pos=north east, legend style={font=\scriptsize}]
+  \addplot[thick, blue] coordinates {(0.0000,6.8027) (0.0050,6.4302) (0.0100,5.9977) (0.0150,5.5245) (0.0200,5.0280) (0.0250,4.5228) (0.0300,4.0210) (0.0350,3.5325) (0.0400,3.0647) (0.0450,2.6234) (0.0500,2.2125) (0.0550,1.8348) (0.0600,1.4915) (0.0650,1.1832) (0.0700,0.9095) (0.0750,0.6694) (0.0800,0.4614) (0.0850,0.2836) (0.0900,0.1339) (0.0950,0.0100) (0.1000,-0.0905) (0.1050,-0.1700) (0.1100,-0.2309) (0.1150,-0.2755) (0.1200,-0.3060) (0.1250,-0.3244) (0.1300,-0.3327) (0.1350,-0.3326) (0.1400,-0.3258) (0.1450,-0.3136) (0.1500,-0.2973) (0.1550,-0.2781) (0.1600,-0.2568) (0.1650,-0.2344) (0.1700,-0.2115) (0.1750,-0.1886) (0.1800,-0.1662) (0.1850,-0.1447) (0.1900,-0.1244) (0.1950,-0.1054) (0.2000,-0.0878) (0.2050,-0.0718) (0.2100,-0.0574) (0.2150,-0.0446) (0.2200,-0.0333) (0.2250,-0.0235) (0.2300,-0.0150) (0.2350,-0.0079) (0.2400,-0.0020) (0.2450,0.0029) (0.2500,0.0067) (0.2550,0.0097) (0.2600,0.0119) (0.2650,0.0135) (0.2700,0.0145) (0.2750,0.0150) (0.2800,0.0151) (0.2850,0.0149) (0.2900,0.0144) (0.2950,0.0137) (0.3000,0.0128) (0.3050,0.0119) (0.3100,0.0109) (0.3150,0.0099) (0.3200,0.0088) (0.3250,0.0078) (0.3300,0.0068) (0.3350,0.0059) (0.3400,0.0050) (0.3450,0.0042) (0.3500,0.0035) (0.3550,0.0028) (0.3600,0.0022) (0.3650,0.0016) (0.3700,0.0012) (0.3750,0.0008) (0.3800,0.0004) (0.3850,0.0002) (0.3900,-0.0001) (0.3950,-0.0003) (0.4000,-0.0004) (0.4050,-0.0005) (0.4100,-0.0006) (0.4150,-0.0006) (0.4200,-0.0007) (0.4250,-0.0007) (0.4300,-0.0007) (0.4350,-0.0007) (0.4400,-0.0006) (0.4450,-0.0006) (0.4500,-0.0006) (0.4550,-0.0005) (0.4600,-0.0005) (0.4650,-0.0004) (0.4700,-0.0004) (0.4750,-0.0003) (0.4800,-0.0003) (0.4850,-0.0002) (0.4900,-0.0002) (0.4950,-0.0002) (0.5000,-0.0001) (0.5050,-0.0001) (0.5100,-0.0001) (0.5150,-0.0001) (0.5200,-0.0000) (0.5250,-0.0000) (0.5300,-0.0000) (0.5350,0.0000) (0.5400,0.0000) (0.5450,0.0000) (0.5500,0.0000) (0.5550,0.0000) (0.5600,0.0000) (0.5650,0.0000) (0.5700,0.0000) (0.5750,0.0000) (0.5800,0.0000) (0.5850,0.0000) (0.5900,0.0000) (0.5950,0.0000)};
+  \addlegendentry{1 V step}
+\end{axis}
+\end{tikzpicture}
+\caption{Simulated response to a 1\,V ($30^\circ$) reference step with the component values of the circuit. Left: position $y$ (the dotted lines are the $\pm2\,\%$ band). Right: control voltage $u$, which peaks at 6.8\,V and never saturates.}
+\label{fig:step}
+\end{figure}
+
+\begin{table}[!h]
+\centering
+\small
+\caption{Simulated performance (component-level model, saturation $\pm10.5$\,V).}
+\label{tab:sim}
+\begin{tabular}{p{3.2cm} p{1.5cm} p{1.4cm} p{2.6cm} p{1.2cm} p{2.0cm}}
+\toprule
+\textbf{Test} & $M_p$ & $t_s$ (2\,\%) & $e_{ss}$ & $|u|_{max}$ & \textbf{Saturation}\\
+\midrule
+$\pm1$\,V, no friction & 4.5\,\% & 0.20\,s & 0 & 6.8\,V & none\\
+$\pm1$\,V, friction 0.31\,V & 0\,\% & 0.13\,s & 12\,mV ($0.36^\circ$) & 6.8\,V & none\\
+$\pm5$\,V, no friction & 2.7\,\% & 0.24\,s & 0 & 10.5\,V & 99\,ms\\
+$\pm5$\,V, friction 0.31\,V & 1.6\,\% & 0.17\,s & 54\,mV ($1.60^\circ$) & 10.5\,V & 101\,ms\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+All specifications are met for $\pm1$\,V steps. The $\pm5$\,V step asks for $k_1\times5=34$\,V at the start, so the actuator saturates for about 0.1\,s; because the observer receives the actual voltage applied to the motor, it is not affected by the saturation and the response remains well damped.
+
+\begin{figure}[!h]
+\centering
+\begin{tikzpicture}
+\begin{axis}[scaled x ticks=false, xticklabel style={/pgf/number format/fixed}, width=0.48\linewidth, height=5.2cm, xmin=0, xmax=0.3,
+  xlabel={Time (s)}, ylabel={Position (V)}, grid=both, grid style={dashed,gray!30},
+  legend pos=south east, legend style={font=\scriptsize}]
+  \addplot[thick, blue] coordinates {(0.0000,0.5000) (0.0025,0.5011) (0.0050,0.5032) (0.0075,0.5053) (0.0100,0.5068) (0.0125,0.5076) (0.0150,0.5076) (0.0175,0.5068) (0.0200,0.5054) (0.0225,0.5035) (0.0250,0.5013) (0.0275,0.4988) (0.0300,0.4962) (0.0325,0.4936) (0.0350,0.4910) (0.0375,0.4885) (0.0400,0.4862) (0.0425,0.4840) (0.0450,0.4821) (0.0475,0.4803) (0.0500,0.4788) (0.0525,0.4774) (0.0550,0.4763) (0.0575,0.4754) (0.0600,0.4747) (0.0625,0.4742) (0.0650,0.4738) (0.0675,0.4737) (0.0700,0.4736) (0.0725,0.4737) (0.0750,0.4740) (0.0775,0.4743) (0.0800,0.4747) (0.0825,0.4753) (0.0850,0.4759) (0.0875,0.4766) (0.0900,0.4773) (0.0925,0.4781) (0.0950,0.4789) (0.0975,0.4797) (0.1000,0.4806) (0.1025,0.4815) (0.1050,0.4824) (0.1075,0.4833) (0.1100,0.4842) (0.1125,0.4851) (0.1150,0.4860) (0.1175,0.4869) (0.1200,0.4877) (0.1225,0.4886) (0.1250,0.4894) (0.1275,0.4902) (0.1300,0.4909) (0.1325,0.4917) (0.1350,0.4924) (0.1375,0.4930) (0.1400,0.4937) (0.1425,0.4943) (0.1450,0.4949) (0.1475,0.4954) (0.1500,0.4960) (0.1525,0.4965) (0.1550,0.4969) (0.1575,0.4974) (0.1600,0.4978) (0.1625,0.4981) (0.1650,0.4985) (0.1675,0.4988) (0.1700,0.4991) (0.1725,0.4994) (0.1750,0.4996) (0.1775,0.4998) (0.1800,0.5000) (0.1825,0.5002) (0.1850,0.5004) (0.1875,0.5005) (0.1900,0.5006) (0.1925,0.5008) (0.1950,0.5009) (0.1975,0.5009) (0.2000,0.5010) (0.2025,0.5011) (0.2050,0.5011) (0.2075,0.5011) (0.2100,0.5012) (0.2125,0.5012) (0.2150,0.5012) (0.2175,0.5012) (0.2200,0.5012) (0.2225,0.5012) (0.2250,0.5012) (0.2275,0.5011) (0.2300,0.5011) (0.2325,0.5011) (0.2350,0.5010) (0.2375,0.5010) (0.2400,0.5010) (0.2425,0.5009) (0.2450,0.5009) (0.2475,0.5009) (0.2500,0.5008) (0.2525,0.5008) (0.2550,0.5007) (0.2575,0.5007) (0.2600,0.5007) (0.2625,0.5006) (0.2650,0.5006) (0.2675,0.5005) (0.2700,0.5005) (0.2725,0.5005) (0.2750,0.5004) (0.2775,0.5004) (0.2800,0.5004) (0.2825,0.5003) (0.2850,0.5003) (0.2875,0.5003) (0.2900,0.5002) (0.2925,0.5002) (0.2950,0.5002) (0.2975,0.5002)};
+  \addlegendentry{$x_1=y$}
+  \addplot[thick, red, dashed] coordinates {(0.0000,0.0010) (0.0025,0.2133) (0.0050,0.3504) (0.0075,0.4367) (0.0100,0.4889) (0.0125,0.5187) (0.0150,0.5338) (0.0175,0.5396) (0.0200,0.5396) (0.0225,0.5362) (0.0250,0.5309) (0.0275,0.5248) (0.0300,0.5185) (0.0325,0.5124) (0.0350,0.5066) (0.0375,0.5013) (0.0400,0.4966) (0.0425,0.4924) (0.0450,0.4888) (0.0475,0.4857) (0.0500,0.4830) (0.0525,0.4808) (0.0550,0.4790) (0.0575,0.4775) (0.0600,0.4763) (0.0625,0.4755) (0.0650,0.4748) (0.0675,0.4744) (0.0700,0.4742) (0.0725,0.4742) (0.0750,0.4743) (0.0775,0.4746) (0.0800,0.4749) (0.0825,0.4754) (0.0850,0.4760) (0.0875,0.4766) (0.0900,0.4773) (0.0925,0.4781) (0.0950,0.4789) (0.0975,0.4798) (0.1000,0.4806) (0.1025,0.4815) (0.1050,0.4824) (0.1075,0.4833) (0.1100,0.4842) (0.1125,0.4851) (0.1150,0.4860) (0.1175,0.4869) (0.1200,0.4877) (0.1225,0.4886) (0.1250,0.4894) (0.1275,0.4902) (0.1300,0.4909) (0.1325,0.4917) (0.1350,0.4924) (0.1375,0.4930) (0.1400,0.4937) (0.1425,0.4943) (0.1450,0.4949) (0.1475,0.4954) (0.1500,0.4960) (0.1525,0.4965) (0.1550,0.4969) (0.1575,0.4973) (0.1600,0.4978) (0.1625,0.4981) (0.1650,0.4985) (0.1675,0.4988) (0.1700,0.4991) (0.1725,0.4994) (0.1750,0.4996) (0.1775,0.4998) (0.1800,0.5000) (0.1825,0.5002) (0.1850,0.5004) (0.1875,0.5005) (0.1900,0.5006) (0.1925,0.5008) (0.1950,0.5009) (0.1975,0.5009) (0.2000,0.5010) (0.2025,0.5011) (0.2050,0.5011) (0.2075,0.5011) (0.2100,0.5012) (0.2125,0.5012) (0.2150,0.5012) (0.2175,0.5012) (0.2200,0.5012) (0.2225,0.5012) (0.2250,0.5012) (0.2275,0.5011) (0.2300,0.5011) (0.2325,0.5011) (0.2350,0.5010) (0.2375,0.5010) (0.2400,0.5010) (0.2425,0.5009) (0.2450,0.5009) (0.2475,0.5009) (0.2500,0.5008) (0.2525,0.5008) (0.2550,0.5007) (0.2575,0.5007) (0.2600,0.5007) (0.2625,0.5006) (0.2650,0.5006) (0.2675,0.5005) (0.2700,0.5005) (0.2725,0.5005) (0.2750,0.5004) (0.2775,0.5004) (0.2800,0.5004) (0.2825,0.5003) (0.2850,0.5003) (0.2875,0.5003) (0.2900,0.5002) (0.2925,0.5002) (0.2950,0.5002) (0.2975,0.5002)};
+  \addlegendentry{$\hat x_1$}
+\end{axis}
+\end{tikzpicture}\hfill
+\begin{tikzpicture}
+\begin{axis}[scaled x ticks=false, xticklabel style={/pgf/number format/fixed}, width=0.48\linewidth, height=5.2cm, xmin=0, xmax=0.3,
+  xlabel={Time (s)}, ylabel={Velocity (V/s)}, grid=both, grid style={dashed,gray!30},
+  legend pos=north east, legend style={font=\scriptsize}]
+  \addplot[thick, blue] coordinates {(0.0000,0.0045) (0.0025,0.7300) (0.0050,0.8936) (0.0075,0.7540) (0.0100,0.4724) (0.0125,0.1462) (0.0150,-0.1692) (0.0175,-0.4446) (0.0200,-0.6675) (0.0225,-0.8352) (0.0250,-0.9505) (0.0275,-1.0191) (0.0300,-1.0481) (0.0325,-1.0444) (0.0350,-1.0148) (0.0375,-0.9652) (0.0400,-0.9008) (0.0425,-0.8262) (0.0450,-0.7448) (0.0475,-0.6597) (0.0500,-0.5733) (0.0525,-0.4874) (0.0550,-0.4035) (0.0575,-0.3226) (0.0600,-0.2456) (0.0625,-0.1730) (0.0650,-0.1052) (0.0675,-0.0425) (0.0700,0.0152) (0.0725,0.0678) (0.0750,0.1153) (0.0775,0.1578) (0.0800,0.1956) (0.0825,0.2288) (0.0850,0.2577) (0.0875,0.2825) (0.0900,0.3033) (0.0925,0.3206) (0.0950,0.3345) (0.0975,0.3452) (0.1000,0.3531) (0.1025,0.3583) (0.1050,0.3610) (0.1075,0.3616) (0.1100,0.3602) (0.1125,0.3570) (0.1150,0.3522) (0.1175,0.3460) (0.1200,0.3386) (0.1225,0.3301) (0.1250,0.3207) (0.1275,0.3105) (0.1300,0.2997) (0.1325,0.2883) (0.1350,0.2765) (0.1375,0.2645) (0.1400,0.2522) (0.1425,0.2398) (0.1450,0.2273) (0.1475,0.2149) (0.1500,0.2026) (0.1525,0.1904) (0.1550,0.1784) (0.1575,0.1666) (0.1600,0.1552) (0.1625,0.1440) (0.1650,0.1332) (0.1675,0.1228) (0.1700,0.1127) (0.1725,0.1031) (0.1750,0.0939) (0.1775,0.0850) (0.1800,0.0767) (0.1825,0.0687) (0.1850,0.0612) (0.1875,0.0541) (0.1900,0.0474) (0.1925,0.0411) (0.1950,0.0353) (0.1975,0.0298) (0.2000,0.0247) (0.2025,0.0200) (0.2050,0.0157) (0.2075,0.0117) (0.2100,0.0081) (0.2125,0.0048) (0.2150,0.0017) (0.2175,-0.0010) (0.2200,-0.0034) (0.2225,-0.0056) (0.2250,-0.0075) (0.2275,-0.0092) (0.2300,-0.0107) (0.2325,-0.0120) (0.2350,-0.0131) (0.2375,-0.0140) (0.2400,-0.0147) (0.2425,-0.0153) (0.2450,-0.0157) (0.2475,-0.0160) (0.2500,-0.0162) (0.2525,-0.0163) (0.2550,-0.0163) (0.2575,-0.0162) (0.2600,-0.0161) (0.2625,-0.0158) (0.2650,-0.0155) (0.2675,-0.0152) (0.2700,-0.0148) (0.2725,-0.0143) (0.2750,-0.0138) (0.2775,-0.0133) (0.2800,-0.0128) (0.2825,-0.0123) (0.2850,-0.0117) (0.2875,-0.0112) (0.2900,-0.0106) (0.2925,-0.0100) (0.2950,-0.0095) (0.2975,-0.0089)};
+  \addlegendentry{$x_2$}
+  \addplot[thick, red, dashed] coordinates {(0.0000,0.0433) (0.0025,7.9368) (0.0050,11.5468) (0.0075,12.5836) (0.0100,12.1560) (0.0125,10.9685) (0.0150,9.4575) (0.0175,7.8829) (0.0200,6.3908) (0.0225,5.0552) (0.0250,3.9054) (0.0275,2.9444) (0.0300,2.1608) (0.0325,1.5356) (0.0350,1.0474) (0.0375,0.6745) (0.0400,0.3970) (0.0425,0.1969) (0.0450,0.0586) (0.0475,-0.0310) (0.0500,-0.0829) (0.0525,-0.1061) (0.0550,-0.1080) (0.0575,-0.0943) (0.0600,-0.0698) (0.0625,-0.0381) (0.0650,-0.0020) (0.0675,0.0363) (0.0700,0.0750) (0.0725,0.1130) (0.0750,0.1493) (0.0775,0.1833) (0.0800,0.2147) (0.0825,0.2430) (0.0850,0.2682) (0.0875,0.2902) (0.0900,0.3091) (0.0925,0.3248) (0.0950,0.3377) (0.0975,0.3477) (0.1000,0.3550) (0.1025,0.3599) (0.1050,0.3624) (0.1075,0.3629) (0.1100,0.3614) (0.1125,0.3582) (0.1150,0.3535) (0.1175,0.3473) (0.1200,0.3399) (0.1225,0.3315) (0.1250,0.3221) (0.1275,0.3120) (0.1300,0.3012) (0.1325,0.2899) (0.1350,0.2782) (0.1375,0.2661) (0.1400,0.2538) (0.1425,0.2414) (0.1450,0.2290) (0.1475,0.2165) (0.1500,0.2042) (0.1525,0.1920) (0.1550,0.1800) (0.1575,0.1682) (0.1600,0.1567) (0.1625,0.1455) (0.1650,0.1346) (0.1675,0.1241) (0.1700,0.1140) (0.1725,0.1043) (0.1750,0.0951) (0.1775,0.0862) (0.1800,0.0778) (0.1825,0.0697) (0.1850,0.0622) (0.1875,0.0550) (0.1900,0.0483) (0.1925,0.0419) (0.1950,0.0360) (0.1975,0.0305) (0.2000,0.0254) (0.2025,0.0206) (0.2050,0.0163) (0.2075,0.0122) (0.2100,0.0085) (0.2125,0.0052) (0.2150,0.0021) (0.2175,-0.0006) (0.2200,-0.0031) (0.2225,-0.0053) (0.2250,-0.0073) (0.2275,-0.0090) (0.2300,-0.0105) (0.2325,-0.0118) (0.2350,-0.0129) (0.2375,-0.0139) (0.2400,-0.0146) (0.2425,-0.0152) (0.2450,-0.0157) (0.2475,-0.0160) (0.2500,-0.0162) (0.2525,-0.0163) (0.2550,-0.0163) (0.2575,-0.0162) (0.2600,-0.0161) (0.2625,-0.0158) (0.2650,-0.0156) (0.2675,-0.0152) (0.2700,-0.0148) (0.2725,-0.0144) (0.2750,-0.0139) (0.2775,-0.0134) (0.2800,-0.0129) (0.2825,-0.0124) (0.2850,-0.0118) (0.2875,-0.0112) (0.2900,-0.0107) (0.2925,-0.0101) (0.2950,-0.0096) (0.2975,-0.0090)};
+  \addlegendentry{$\hat x_2$}
+\end{axis}
+\end{tikzpicture}
+\caption{Observer with a different initial condition: the shaft starts at $y=0.5$\,V ($15^\circ$) while the observer starts at zero. The estimates converge to the real states within the 2\,\% band in 40\,ms.}
+\label{fig:obs}
+\end{figure}
+
+\textbf{Robustness.} If the true plant were the first-order fit that includes the relay delay ($\tau=40.8$\,ms, $K=2.134$), the dominant poles would move to $-15.2\pm j20.0$ ($\zeta=0.60$, $M_p\approx9\,\%$): the design tolerates the identification uncertainty.
+
+\subsection{Part 9: Analog implementation}
+
+\textbf{Signal scaling.} $\hat x_2$ is a velocity in V/s and reaches 43\,V/s when the actuator saturates ($4.125\times10.5$), beyond the $\pm10$\,V swing of the op-amps. The circuit therefore stores $z=\hat x_2/\sigma$ with $\sigma=10$. With $e=y-\hat x_1$ and $d=-e$, the observer equations become
+\[
+\dot{\hat x}_1=\sigma z+l_1e,\qquad \dot z=-a\,z+\frac{\beta}{\sigma}\,u+\frac{l_2}{\sigma}\,e,\qquad u=k_1(r-\hat x_1)-k_2\sigma\,z .
+\]
+
+\textbf{Observer.} U2A integrates $\hat x_1$ with inputs $q_2=-z$ through $R_{12}$ and $d$ through $R_{1e}$, so $R_{12}C_1=1/\sigma$ and $l_1=1/(R_{1e}C_1)$. U2B integrates $z$ (output $q_2=-z$) with $R_a\parallel C_2$ and inputs $u$ through $R_u$ and $e$ through $R_e$: $a=1/(R_aC_2)$, $\beta/\sigma=1/(R_uC_2)$, $l_2/\sigma=1/(R_eC_2)$. U1C computes $d=\hat x_1-y$ and U1D inverts it.
+
+\textbf{Controller.} U2C inverts $\hat x_1$ and U2D sums $r$ (through $R_{ka}$), $-\hat x_1$ ($R_{kb}$) and $q_2$ ($R_{kc}$) with feedback $R_f$, giving $v=-u$; $k_1=R_f/R_{ka}=R_f/R_{kb}$ and $k_2=R_f/(\sigma R_{kc})$.
+
+\textbf{Power stage.} U3A inverts $v$ and drives a TIP41/TIP42 complementary emitter follower through 100\,$\Omega$; the feedback resistor is taken from the motor terminal, so the crossover dead zone is inside the op-amp loop. With the dual supply the motor terminal swings between about $\pm10.5$\,V and the other terminal goes to ground, so the motor turns in both directions without an H-bridge. Two 1N4004 diodes to the rails clamp the back-EMF.
+
+\textbf{Encoder interface.} The STM32H523 runs at 250\,MHz. TIM2 (32 bits) counts A/B in encoder mode (TI1 and TI2, $\times4$, input filter 10), and a TIM6 interrupt at 10\,kHz converts the count to volts ($2059.2/12=171.6$ counts per volt), limits it to $\pm5.4$\,V and writes the DAC (12 bits, output buffer enabled, usable range 0.2--3.1\,V). U1B ($R_3=22$\,k$\Omega$, $R_4=68.1$\,k$\Omega$ to $-5$\,V, $R_5=84.5$\,k$\Omega\parallel1$\,nF) gives $y=6.204-3.841\,V_{dac}$, so the firmware writes $V_{dac}=(6.204-y)/3.841$. The 10\,kHz update is about 80 times faster than the observer poles.
+
+\begin{table}[!h]
+\centering
+\small
+\caption{Component values ($C_1=C_2=470$\,nF film, $R_f=100$\,k$\Omega$, $\sigma=10$).}
+\label{tab:comp}
+\begin{tabular}{p{1.4cm} p{3.0cm} p{1.8cm} p{1.6cm} p{2cm}}
+\toprule
+\textbf{Ref.} & \textbf{Formula} & \textbf{Exact} & \textbf{Used} & \textbf{Parameter}\\
+\midrule
+$R_{12}$ & $1/(\sigma C_1)$ & 212.8\,k$\Omega$ & 215\,k$\Omega$ & $\sigma=10$\\
+$R_{1e}$ & $1/(l_1C_1)$ & 10.24\,k$\Omega$ & 10.2\,k$\Omega$ & $l_1=207.8$\\
+$R_a$ & $1/(aC_2)$ & 66.2\,k$\Omega$ & 66.5\,k$\Omega$ & $a=32.15$\\
+$R_u$ & $\sigma/(\beta C_2)$ & 160.4\,k$\Omega$ & 162\,k$\Omega$ & $\beta=132.6$\\
+$R_e$ & $\sigma/(l_2C_2)$ & 2.76\,k$\Omega$ & 2.74\,k$\Omega$ & $l_2=7717$\\
+$R_{ka},R_{kb}$ & $R_f/k_1$ & 14.74\,k$\Omega$ & 14.7\,k$\Omega$ & $k_1=6.785$\\
+$R_{kc}$ & $R_f/(k_2\sigma)$ & 134.7\,k$\Omega$ & 133\,k$\Omega$ & $k_2=0.0742$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+All the unity-gain stages (subtractor, inverters, power stage) use 22\,k$\Omega$ resistors. The integrator time constants (1.3\,ms to 0.1\,s) are inside the recommended range, all signals stay within $\pm10$\,V, the op-amps are supplied with $\pm12$\,V and each IC has 100\,nF decoupling capacitors. Push-buttons across $C_1$ and $C_2$ reset the observer. Fig.~\ref{fig:sch} shows the complete schematic.
+
+\begin{figure}[H]
+\centering
+\figura{1.0}{src/Diablo.png}
+\caption{Complete schematic: supply, reference, encoder interface (STM32H523 + U1B), subtractor, full-order observer (U2A, U2B), controller (U2C, U2D) and power stage with the motor.}
+\label{fig:sch}
+\end{figure}
+
+\section{Results}
+
+\textbf{Commissioning.} The circuit was assembled following the recommended order (supply, sensor interface, subtractor, power stage alone, observer in open loop, controller, closed loop). Several faults were found and corrected, and they are documented because they are typical of this kind of implementation:
+\begin{enumerate}
+  \item \emph{Reversed clamp diode.} With one 1N4004 reversed, the output node was held near the negative rail and the upper transistor carried about 2\,A from rail to rail and overheated. The diode orientation was corrected (cathode of D1 to $+12$\,V, cathode of D2 to the motor node).
+  \item \emph{Op-amp supply.} The reference follower gave $-0.7$\,V or $-1.8$\,V instead of $-5$\,V: a TL07x needs about 4\,V of headroom between its input and its negative rail, so the op-amps must be supplied with $\pm12$\,V and only the potentiometer with $\pm5$\,V. The TL072 pinout (V$-$ on pin 4, V$+$ on pin 8) also differs from the TL084 (V$+$ on pin 4, V$-$ on pin 11).
+  \item \emph{Reference potentiometer.} One potentiometer burned when turned to an end stop because its wiper was connected to a low-impedance node; the wiper must go only to the follower input. Current limits of 50--100\,mA were set on the $\pm5$\,V channels.
+  \item \emph{Loop sign.} The motor kept turning slowly and the knob only changed its speed. Measuring $y$ while the motor moved showed that the position moved away from the reference: the feedback was positive. Swapping the motor terminals M1/M2 closed the loop correctly. The initial direction after a reset does not reveal this error, because at that instant $u=k_1(r-\hat x_1)$ does not depend on the sign of the sensor.
+  \item \emph{Velocity gain resistor.} A 100\,$\Omega$ resistor had been used where 100\,k$\Omega$ was needed in $R_{kc}$; with $k_2\approx100$ the loop becomes extremely slow and the output of U2B is overloaded. It was replaced by $100+33$\,k$\Omega$ in series.
+\end{enumerate}
+After these corrections the shaft follows the reference potentiometer in both directions and stops at the commanded angle (Fig.~\ref{fig:montaje}).
+
+\begin{figure}[H]
+\centering
+\figura{0.77}{src/SEGUNDA.png}
+\caption{Experimental setup}
+\label{fig:montaje}
+\end{figure}
+
+\section{Analysis}
+
+\subsection{Comparison with the design}
+ The main sources of difference expected between measurement and simulation are: (i) dry friction, which removes the small overshoot and leaves a residual error bounded by $u_{dz}/G_c(0)=1.65^\circ$; (ii) gear backlash, which the encoder on the motor shaft does not see and which appears as a small dead band at the output; (iii) resistor tolerances (1\,\%) and the E96 rounding of Table~\ref{tab:comp}, which move the poles by about 1\,\%; and (iv) the identification uncertainty in $\tau$ (31 vs.\ 41\,ms), which, as shown above, keeps $M_p$ below 10\,\%.
+
+\subsection{Discussion}
+
+The identification with the encoder proved much easier and more accurate than the open-loop ramp with a potentiometer: the velocity is measured directly, the shaft can turn freely without reaching the mechanical stops, and the gear ratio is obtained exactly by counting pulses. The FOPDT fit separated the relay delay from the motor dynamics; using the first-order fit with $\tau=40.8$\,ms would have under-estimated $a$ by 24\,\%. A classmate's identification of the same motor type gave the same gain ($K\approx2.13$\,(rad/s)/V) but $\tau\approx18$\,ms from the ramp intercept; with a 5\,ms sampling the intercept is read with only a few samples, whereas the exponential fit uses the whole curve.
+
+The choice of $\omega_n$ was bounded on both sides by the plant: below about 23\,rad/s the required $k_2$ becomes negative (the motor is already more damped than desired), and above about 36\,rad/s $k_1>10$ saturates the actuator on 1\,V steps. The observer at $-120$\,rad/s (19\,Hz) is fast compared with the controller and still slow compared with the 10\,kHz update of the DAC, so the digital sensor interface does not affect the analog loop. The velocity scaling $\sigma=10$ was essential: without it $\hat x_2$ would saturate the op-amps during large steps and the observer would lose track of the state.
+
+Regarding friction, the static stiffness $G_c(0)=5.63$ is smaller than $k_1$ because the observer itself carries part of the steady-state error; the specification is met with little margin (1.65$^\circ$ against 2$^\circ$). If the breakaway voltage of the gearbox turned out to be larger than 0.37\,V, the integral action of the type-1 servo (bonus) would remove the error completely.
+
+Finally, the commissioning showed that the sign of the loop must be checked by watching $y$ while the motor moves, not by the initial direction, and that rail-referencing and op-amp headroom (TL07x inputs need several volts from the negative rail) are as important as the controller design itself.
+
+\section{Conclusions}
+
+The position of a JGA25-370 gear motor was controlled in mirror mode with a pole-placement controller and a full-order observer implemented with operational amplifiers. The plant was identified with its encoder as $G(s)=132.6/(s^2+32.15\,s)$ (sensor scale $1\,\text{V}=30^\circ$), the electrical pole being negligible. The design $\zeta=0.7$, $\omega_n=30$\,rad/s, $K=[6.785\;\;0.0742]$, with a double observer pole at $-120$\,rad/s, $L=[207.8\;\;7717]^T$, was verified with \texttt{ctrb}, \texttt{obsv}, \texttt{acker} and \texttt{eig}, and the complete polynomial $(s^2+42s+900)(s+120)^2$ confirms the separation principle. The equivalent compensator is a filtered lead network with $G_c(0)=5.63$. Simulation with the actual component values predicts $M_p=4.5\,\%$, $t_s=0.20$\,s, no saturation for $\pm1$\,V steps and an error below $1.7^\circ$ with friction. The circuit, with velocity scaling $\sigma=10$, a power stage inside the op-amp loop and an STM32 that only converts the encoder count to an analog voltage, makes the shaft follow the reference potentiometer.
+
+\begin{thebibliography}{9}
+\bibitem{ogata} K. Ogata, \emph{Modern Control Engineering}, 5th ed., Prentice Hall, 2010, ch.~10 (pole placement and state observers).
+\bibitem{franklin} G. F. Franklin, J. D. Powell, A. Emami-Naeini, \emph{Feedback Control of Dynamic Systems}, 8th ed., Pearson, 2019.
+\bibitem{ernane} \emph{Measuring DC Motor Parameters} (JGA25-370 12\,V, 45:1), online course notes, \texttt{ernane-aac.github.io/Measuring-DC-Motor-Parameters}.
+\bibitem{tl084} Texas Instruments, \emph{TL08xx JFET-Input Operational Amplifiers}, data sheet.
+\bibitem{tip41} STMicroelectronics, \emph{TIP41C/TIP42C complementary power transistors}, data sheet.
+\bibitem{stm32} STMicroelectronics, \emph{RM0481: STM32H52x/H53x/H56x/H57x reference manual} and \emph{STM32H523xx data sheet}.
+\bibitem{jga} Generic data sheet, \emph{JGA25-370 DC gear motor with Hall encoder}.
+\end{thebibliography}
+
+\end{document}
