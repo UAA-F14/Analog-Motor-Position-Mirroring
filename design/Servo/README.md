@@ -1,3 +1,25 @@
+# 12-10-26 - 21:24
+- feat: updated values
+
+<table>
+  <tr>
+    <th align="center">Schematic Render</th>
+    <th align="center">Top Copper</th>
+    <th align="center">Bottom Copper</th>
+  </tr>
+  <tr>
+    <td align="center">
+      <img src="logfile/12-10-26_2124_schematic.svg" width="280" alt="KiCad schematic">
+    </td>
+    <td align="center">
+      <img src="logfile/12-10-26_2124_top.svg" width="280" alt="Top Copper">
+    </td>
+    <td align="center">
+      <img src="logfile/12-10-26_2124_bottom.svg" width="280" alt="Bottom copper routing">
+    </td>
+  </tr>
+</table>
+
 # 12-09-26 - 18:28
 - feat: Routed
 
