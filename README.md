@@ -7,7 +7,12 @@ The system estimates motor velocity from position feedback, eliminating the need
 The project explores analog control theory, state estimation, operational amplifier circuits, and electromechanical system integration.
 
 
-## Output Single Ended
+## Demo
+
+
+
+https://github.com/user-attachments/assets/da0d11a5-55cb-4439-9fe5-2a8cf299db27
+
 
 
 <table>
