@@ -24,14 +24,14 @@
   *
   *  NOTA (buffer del DAC): con el buffer activado la salida útil es
   *  ~0.2 V … ~3.1 V. U1B está ajustado para que ese rango cubra ±5.4 V,
-  *  así PA4 maneja directo R3 = 10 kΩ (sin seguidor).
+  *  así PA4 maneja directo R3 = 22 kΩ (sin seguidor).
   *
   *  Escalas:
   *   cuentas por vuelta del eje de salida = 11 * 46.8 * 4 = 2059.2
   *   cuentas por volt (1 V = 30°)          = 2059.2 / 12   = 171.6
-  *   ajuste U1B (R3 10k, R4 30.9k a -5V, R5 38.3k):
-  *        y = 6.197 - 3.83 * Vdac  ->   Vdac = (6.197 - y) / 3.83
-  *        Vdac = 0.2 V -> y = +5.43 V ;  Vdac = 3.1 V -> y = -5.67 V
+  *   ajuste U1B (R3 22k, R4 68.1k a -5V, R5 84.5k)  [Rev D]:
+  *        y = 6.204 - 3.841 * Vdac ->   Vdac = (6.204 - y) / 3.841
+  *        Vdac = 0.2 V -> y = +5.44 V ;  Vdac = 3.1 V -> y = -5.70 V
   ******************************************************************************
   */
 /* USER CODE END Header */
@@ -46,12 +46,12 @@
 #define CUENTAS_POR_VUELTA   (11.0f * 46.8f * 4.0f)        /* 2059.2 */
 #define CUENTAS_POR_VOLT     (CUENTAS_POR_VUELTA / 12.0f)  /* 171.6  */
 #define Y_MAX_V              5.4f        /* límite de y en volts          */
-#define AJ_OFFSET            6.197f      /* y = AJ_OFFSET - AJ_GAIN*Vdac  */
-#define AJ_GAIN              3.83f
+#define AJ_OFFSET            6.204f      /* y = AJ_OFFSET - AJ_GAIN*Vdac  */
+#define AJ_GAIN              3.841f
 #define VREF_DAC             3.30f       /* VDDA/VREF+ de la placa        */
 #define VDAC_MIN             0.20f       /* rango útil con buffer activado */
 #define VDAC_MAX             3.10f
-#define ENC_SIGNO            (-1)        /* invierte el signo de la posición */
+#define ENC_SIGNO            (+1)        /* +1 / -1: cambiar si el motor se desboca */
 #define F_MUESTREO_HZ        10000U      /* actualización del DAC         */
 /* USER CODE END PD */
 
@@ -239,7 +239,7 @@ static void MX_TIM6_Init(void)
   if (HAL_TIMEx_MasterConfigSynchronization(&htim6, &sMasterConfig) != HAL_OK) Error_Handler();
 }
 
-/* DAC1 canal 1 en PA4, con buffer (maneja directo R3 = 10 kΩ) */
+/* DAC1 canal 1 en PA4, con buffer (maneja directo R3 = 22 kΩ) */
 static void MX_DAC1_Init(void)
 {
   DAC_ChannelConfTypeDef sConfig = {0};

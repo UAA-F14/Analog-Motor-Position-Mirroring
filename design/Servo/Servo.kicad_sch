@@ -6847,7 +6847,7 @@
 		)
 		(uuid "48d4daf8-c2b2-4b6c-9ac3-6619e6a251c7")
 	)
-	(label "Phase_A"
+	(label "Phase_B"
 		(at 40.64 156.21 180)
 		(effects
 			(font
@@ -6906,6 +6906,16 @@
 			(justify left bottom)
 		)
 		(uuid "8fb9ceec-ee57-47c9-aa96-b9f5e9f28190")
+	)
+	(label "d"
+		(at 45.72 81.28 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "ab9e5128-46df-4af2-8bbe-78610fb92e1d")
 	)
 	(label "e"
 		(at 77.47 83.82 0)
@@ -15473,25 +15483,28 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
+		(fields_autoplaced yes)
 		(uuid "faf8f8a4-9f9f-45c4-b2f4-a6bf76b3cf00")
 		(property "Reference" "R18"
-			(at 97.79 143.51 0)
+			(at 100.33 142.2399 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
+				(justify left)
 			)
 		)
 		(property "Value" "1k"
-			(at 100.33 143.51 90)
+			(at 100.33 144.7799 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
+				(justify left)
 			)
 		)
 		(property "Footprint" "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal"
